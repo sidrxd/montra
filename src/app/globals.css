@@ -1,0 +1,493 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Rack elevation.
+
+  The page is a raised floor in a dim hall. Cabinets stand on it, one per cloud,
+  and every host is a faceplate racked inside one. Light only ever comes from
+  an LED or a lit display, which means it only ever comes from something that
+  was measured. Anything that could not be measured is hatched, never dark-and-
+  zero: hatching is the one mark for "nobody knows".
+
+  Neutrals lean warm (powder-coat and concrete), never the blue of a screen
+  theme, so the LED colours are the only cool or saturated things in view.
+
+  Two lightings of the same hall. Night (the default) is the dim room. Day is
+  the hall with the lights on: pale concrete, white powder-coated racks, dark
+  silkscreen, the same lamps. Components never name a colour; they name a
+  part of the hardware, and each lighting says what that part looks like.
+  The choice lives on <html data-theme>, set before first paint.
+*/
+:root {
+  --radius: 0.375rem;
+
+  /* the room */
+  --floor: #2b2a27;
+  --floor-seam: #252421;
+  --side: #191816;
+
+  /* the hardware */
+  --cabinet: #131210;
+  --cabinet-edge: #3b3934;
+  --rail: #0c0b0a;
+  --face: #22211e;
+  --face-hi: #2d2c28;
+  --tape: #0f0e0d;
+
+  /* silkscreen */
+  --text: #ece9e1;
+  --text-dim: #b6b2a8;
+  --text-faint: #9a968c;
+
+  --line: #3d3b36;
+  --line-soft: #312f2b;
+
+  /* LEDs */
+  --live: #4fd585;
+  --warn: #ffb224;
+  --alarm: #ff5548;
+  --locate: #6aa6ff;
+  --accent: var(--locate);
+  --accent-dim: #4a7fd0;
+
+  /* legacy names, mapped onto the room so every page shares one world */
+  --void: var(--floor);
+  --surface: var(--side);
+  --raised: var(--face-hi);
+
+  /* shadcn contract */
+  --background: var(--floor);
+  --foreground: var(--text);
+  --card: var(--cabinet);
+  --card-foreground: var(--text);
+  --popover: var(--face);
+  --popover-foreground: var(--text);
+  --primary: var(--locate);
+  --primary-foreground: var(--on-locate);
+  --secondary: var(--face-hi);
+  --secondary-foreground: var(--text-dim);
+  --muted: var(--face);
+  --muted-foreground: var(--text-faint);
+  --accent-foreground: var(--text);
+  --destructive: var(--alarm);
+  --border: var(--line-soft);
+  --input: var(--line);
+  --ring: var(--accent-dim);
+
+  /* Parts of the hardware that are not a surface or a text colour. A lamp may
+     differ from the text colour of its own state: on a white faceplate a lamp
+     must stay bright while the same state as text must stay dark enough to
+     read. */
+  --live-lamp: #3f9e66;
+  --live-lamp-ring: #1d2a21;
+  --warn-lamp: var(--warn);
+  --alarm-lamp: var(--alarm);
+  --locate-lamp: var(--locate);
+  --lens: #0e0d0c;
+  --lens-ring: #2c2a26;
+  --rail-hole: #26241f;
+  --blank-stripe: #1b1a17;
+  --tape-edge: #2a2824;
+  --display: #0a0908;
+  --display-edge: #2a2824;
+  --display-inset: rgb(0 0 0 / 0.9);
+  --display-lit: #2a1c04;
+  --display-lit-edge: #5a3d0a;
+  --display-ink: var(--warn);
+  --segment-off: #0e0d0c;
+  --segment-edge: #24221f;
+  /* Lit meter segments are lamps too, not text. */
+  --seg-live: var(--live);
+  --seg-warn: var(--warn);
+  --seg-alarm: var(--alarm);
+  --field: var(--rail);
+  --field-inset: rgb(0 0 0 / 0.6);
+  --field-hover: #4a4842;
+  --keycap-under: #0a0908;
+  --on-alarm: #1a0806;
+  --on-locate: #06101f;
+  --bevel: color-mix(in srgb, white 6%, transparent);
+  --shade: rgb(0 0 0 / 0.7);
+  --shade-near: rgb(0 0 0 / 0.35);
+  --backdrop: rgb(0 0 0 / 0.65);
+
+  --hatch: repeating-linear-gradient(
+    135deg,
+    transparent 0 3px,
+    color-mix(in srgb, var(--text) 22%, transparent) 3px 4px
+  );
+}
+
+/* Day: the same hall with the lights on. Every text pair here was measured
+   against WCAG AA (4.5:1) before it was written; the faintest is text-faint
+   on the floor. */
+[data-theme="day"] {
+  --floor: #d6d3cb;
+  --floor-seam: #c9c5bc;
+  --side: #eeece7;
+
+  --cabinet: #f6f5f1;
+  --cabinet-edge: #c6c2b8;
+  --rail: #e2dfd7;
+  --face: #fdfcfa;
+  --face-hi: #eeebe5;
+  --tape: #e9e6df;
+
+  --text: #1b1a17;
+  --text-dim: #47443d;
+  --text-faint: #5b574e;
+
+  --line: #bfbab0;
+  --line-soft: #d4d0c7;
+
+  --live: #1d7f45;
+  --warn: #975800;
+  --alarm: #c4301d;
+  --locate: #1f63d6;
+  --accent-dim: #5a8ee6;
+
+  --live-lamp: #4caf78;
+  --live-lamp-ring: #a9cdb8;
+  --warn-lamp: #e8a11a;
+  --alarm-lamp: #e5412d;
+  --locate-lamp: #2f7bf2;
+  --lens: #dcd8d0;
+  --lens-ring: #b5b0a6;
+  --rail-hole: #bcb7ad;
+  --blank-stripe: #d4d0c7;
+  --tape-edge: #d2cec5;
+  --display: #e7e4dd;
+  --display-edge: #cdc9c0;
+  --display-inset: rgb(70 60 40 / 0.18);
+  --display-lit: #fbe7c0;
+  --display-lit-edge: #dda44a;
+  --display-ink: #7f4a00;
+  --segment-off: #e2dfd7;
+  --segment-edge: #cfcbc2;
+  --seg-live: #2e9a5b;
+  --seg-warn: #e39b12;
+  --seg-alarm: #dc3a27;
+  --field: #fbfaf8;
+  --field-inset: rgb(70 60 40 / 0.12);
+  --field-hover: #a29d93;
+  --keycap-under: #c6c2b8;
+  --on-alarm: #ffffff;
+  --on-locate: #ffffff;
+  --bevel: color-mix(in srgb, white 80%, transparent);
+  --shade: rgb(70 60 40 / 0.22);
+  --shade-near: rgb(70 60 40 / 0.12);
+  --backdrop: rgb(40 36 30 / 0.35);
+}
+
+@theme inline {
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-plate: var(--font-barlow-plate), var(--font-barlow), ui-sans-serif, sans-serif;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+
+  --color-floor: var(--floor);
+  --color-side: var(--side);
+  --color-cabinet: var(--cabinet);
+  --color-cabinet-edge: var(--cabinet-edge);
+  --color-rail: var(--rail);
+  --color-face: var(--face);
+  --color-face-hi: var(--face-hi);
+  --color-tape: var(--tape);
+  --color-locate: var(--locate);
+  --color-field: var(--field);
+  --color-on-alarm: var(--on-alarm);
+  --color-on-locate: var(--on-locate);
+
+  --color-void: var(--void);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-text: var(--text);
+  --color-text-dim: var(--text-dim);
+  --color-text-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-live: var(--live);
+  --color-warn: var(--warn);
+  --color-alarm: var(--alarm);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * { @apply border-border; }
+  html {
+    color-scheme: dark;
+    &[data-theme="day"] { color-scheme: light; }
+    /* The pinned header's height, published by StickyHead. Anchors, focused
+       rows and scrolled-to lists stop below it rather than under it. */
+    --head-h: 64px;
+    scroll-padding-top: calc(var(--head-h) + 16px);
+  }
+  body {
+    @apply text-text;
+    font-family: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    background-color: var(--floor);
+    /* 600 mm floor tiles, seen from above. */
+    background-image:
+      linear-gradient(var(--floor-seam) 1px, transparent 1px),
+      linear-gradient(90deg, var(--floor-seam) 1px, transparent 1px);
+    background-size: 72px 72px;
+    caret-color: var(--locate);
+  }
+  ::selection { background: color-mix(in srgb, var(--locate) 38%, transparent); color: var(--text); }
+
+  .tnum, table, .font-plate { font-variant-numeric: tabular-nums; }
+  .font-plate { font-family: var(--font-barlow-plate), var(--font-barlow), sans-serif; }
+
+  code, kbd { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.92em; }
+
+  a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+  :focus-visible {
+    outline: 2px solid var(--locate);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--cabinet-edge);
+    border-radius: 2px;
+    border: 3px solid var(--floor);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
+  * { scrollbar-color: var(--cabinet-edge) transparent; }
+}
+
+@layer components {
+  /*
+    A cabinet: powder-black body, a 1px lit edge where the frame catches the
+    room light, and a short real shadow onto the floor. Every grouped panel in
+    the app is a cabinet - tables, lists, the host readout.
+  */
+  .plane, .cabinet {
+    background: var(--cabinet);
+    border: 1px solid var(--cabinet-edge);
+    box-shadow:
+      inset 0 1px 0 var(--bevel),
+      0 10px 24px -12px var(--shade),
+      0 2px 4px var(--shade-near);
+  }
+
+  /* Cage-nut rails: square holes every unit, the rhythm that makes 1U legible. */
+  .rail {
+    width: 9px;
+    background-color: var(--rail);
+    background-image: linear-gradient(
+      to bottom,
+      transparent 0 6px,
+      var(--rail-hole) 6px 11px,
+      transparent 11px 20px
+    );
+    background-size: 3px 20px;
+    background-repeat: repeat-y;
+    background-position: center 0;
+  }
+
+  /* A faceplate. The top bevel is the only highlight it gets. */
+  .face {
+    background: var(--face);
+    box-shadow: inset 0 1px 0 var(--bevel);
+  }
+
+  /* Blanking plate: what fills a slot that holds no host yet (loading). */
+  .blank {
+    background:
+      repeating-linear-gradient(90deg, transparent 0 5px, var(--blank-stripe) 5px 7px) center / 70% 4px no-repeat,
+      var(--face);
+    box-shadow: inset 0 1px 0 var(--bevel);
+  }
+
+  /* Not measured. One mark, used everywhere a figure cannot be stood behind. */
+  .hatch { background-image: var(--hatch); }
+
+  /* Dymo-style tape for label values. */
+  .tape {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 2px;
+    background: var(--tape);
+    box-shadow: inset 0 0 0 1px var(--tape-edge);
+    color: var(--text-dim);
+    font-family: var(--font-barlow-plate), var(--font-barlow), sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  /* An LED lens. Lit ones emit; a 3px bloom is the light itself, not a glow
+     effect - it is what an LED looks like behind a faceplate. */
+  .led {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 99px;
+    background: var(--lens);
+    box-shadow: inset 0 1px 1px var(--shade), 0 0 0 1px var(--lens-ring);
+  }
+  /* Healthy is quiet: the reporting lamp is lit but dimmer and without bloom,
+     so seventy green lamps recede and the few amber and red ones carry. */
+  .led[data-on="live"]   { background: var(--live-lamp); box-shadow: inset 0 -1px 1px rgb(0 0 0 / 0.3), 0 0 0 1px var(--live-lamp-ring); }
+  .led[data-on="warn"]   { background: var(--warn-lamp);   box-shadow: 0 0 3px 0.5px color-mix(in srgb, var(--warn-lamp) 70%, transparent), inset 0 -1px 1px rgb(0 0 0 / 0.25); }
+  .led[data-on="alarm"]  { background: var(--alarm-lamp);  box-shadow: 0 0 4px 1px color-mix(in srgb, var(--alarm-lamp) 70%, transparent), inset 0 -1px 1px rgb(0 0 0 / 0.25); }
+  .led[data-on="locate"] { background: var(--locate-lamp); box-shadow: 0 0 4px 1px color-mix(in srgb, var(--locate-lamp) 70%, transparent), inset 0 -1px 1px rgb(0 0 0 / 0.25); }
+  /* No lamp at all: a ring with nothing in it. Unknown, never "off". */
+  .led[data-on="unknown"] {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--text-faint);
+  }
+  .led.hatch { background-image: var(--hatch); background-size: 4px 4px; }
+  .led[data-blink] { animation: led-blink 1.4s steps(2, jump-none) infinite; }
+  @keyframes led-blink { 50% { opacity: 0.25; } }
+
+  /* The small diagnostic display on a faceplate. */
+  .diag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 24px;
+    height: 13px;
+    padding: 0 4px;
+    border-radius: 1px;
+    background: var(--display);
+    box-shadow: inset 0 1px 1px var(--display-inset), 0 0 0 1px var(--display-edge);
+    font-family: var(--font-barlow-plate), var(--font-barlow), sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--display-ink);
+  }
+  /* A display showing a count is lit: its face takes the amber, so a failed
+     unit reads from across the room, not only up close. */
+  .diag:not(:empty) {
+    background: var(--display-lit);
+    box-shadow: inset 0 1px 1px var(--display-inset), 0 0 0 1px var(--display-lit-edge), 0 0 6px -1px color-mix(in srgb, var(--warn-lamp) 45%, transparent);
+  }
+  .diag[data-unknown] { background-image: var(--hatch); background-color: var(--display); }
+  /* Filtered out: the display goes dark, but "not measured" keeps its hatch,
+     so a dark unknown can never pass for a dark zero. */
+  .diag[data-off] { color: var(--text-faint); background-color: var(--display); box-shadow: inset 0 1px 1px var(--display-inset), 0 0 0 1px var(--display-edge); }
+  .diag[data-off][data-unknown] { background-image: var(--hatch); }
+
+  /* Inputs sit recessed into the floor like a panel cut-out. */
+  .field {
+    height: 36px;
+    border-radius: 3px;
+    background: var(--field);
+    border: 1px solid var(--cabinet-edge);
+    box-shadow: inset 0 1px 2px var(--field-inset);
+    color: var(--text);
+    font-size: 14px;
+    transition: border-color 150ms ease-out;
+  }
+  .field::placeholder { color: var(--text-faint); }
+  .field:hover { border-color: var(--field-hover); }
+  .field:focus { outline: none; border-color: var(--locate); }
+  select.field { padding: 0 28px 0 10px; appearance: none; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--text-faint) 50%), linear-gradient(135deg, var(--text-faint) 50%, transparent 50%);
+    background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+  }
+  select.field[data-set] { border-color: var(--accent-dim); }
+  input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+  select.field option { background: var(--cabinet); color: var(--text); }
+
+  /* A latching switch: dark until pressed, then it sits proud with its LED on. */
+  .switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    color: var(--text-dim);
+    font-family: var(--font-barlow-plate), var(--font-barlow), sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    transition: border-color 150ms ease-out, color 150ms ease-out, background-color 150ms ease-out;
+  }
+  .switch:hover { border-color: var(--line-soft); color: var(--text); }
+  .switch[aria-pressed="true"] {
+    background: var(--cabinet);
+    border-color: var(--cabinet-edge);
+    color: var(--text);
+    box-shadow: inset 0 1px 0 var(--bevel), 0 2px 4px var(--shade-near);
+  }
+
+  .switch[aria-current="page"] {
+    background: var(--face-hi);
+    border-color: var(--cabinet-edge);
+    color: var(--text);
+  }
+  .switch:disabled { opacity: 0.4; pointer-events: none; }
+
+  /* Phones: every control is a comfortable thumb target, and inputs are 16px
+     so iOS does not zoom the page when one takes focus. */
+  @media (max-width: 639px) {
+    .switch { height: 40px; padding: 0 12px; }
+    .field { height: 40px; font-size: 16px; }
+  }
+
+  /* A key cap, for keyboard shortcuts. */
+  .kbd {
+    display: inline-block;
+    min-width: 20px;
+    padding: 2px 5px;
+    border-radius: 2px;
+    background: var(--cabinet);
+    box-shadow: inset 0 0 0 1px var(--cabinet-edge), 0 1px 0 var(--keycap-under);
+    color: var(--text-faint);
+    font: 500 11.5px/1.3 var(--font-barlow), sans-serif;
+    text-align: center;
+  }
+
+  dialog::backdrop { background: var(--backdrop); }
+
+  .row-hover { transition: background-color 120ms ease-out; }
+  .row-hover:hover { background: var(--face-hi); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

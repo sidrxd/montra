@@ -1,0 +1,6 @@
+{
+  "generated": "",
+  "note": "Teleport node name -> OS hostname (the metrics instance label). Empty here: fill it for your own fleet.",
+  "unresolvedNodes": [],
+  "map": {}
+}

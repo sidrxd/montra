@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T00:00:00Z",
+  "title": "Design System: MONTRA",
+  "extensions": {
+    "colorMeta": {
+      "locate": {
+        "role": "primary",
+        "displayName": "Locate Blue",
+        "canonical": "#6aa6ff",
+        "oklch": "oklch(72.3% 0.145 258)",
+        "tonalRamp": ["oklch(15% 0.145 258)", "oklch(25% 0.145 258)", "oklch(35% 0.145 258)", "oklch(45% 0.145 258)", "oklch(58% 0.145 258)", "oklch(70% 0.145 258)", "oklch(82% 0.145 258)", "oklch(95% 0.145 258)"]
+      },
+      "locate-dim": {
+        "role": "primary",
+        "displayName": "Locate Dim",
+        "canonical": "#4a7fd0",
+        "oklch": "oklch(59.8% 0.137 259)",
+        "tonalRamp": ["oklch(15% 0.137 259)", "oklch(25% 0.137 259)", "oklch(35% 0.137 259)", "oklch(45% 0.137 259)", "oklch(58% 0.137 259)", "oklch(70% 0.137 259)", "oklch(82% 0.137 259)", "oklch(95% 0.137 259)"]
+      },
+      "alarm": {
+        "role": "secondary",
+        "displayName": "Alarm Red",
+        "canonical": "#ff5548",
+        "oklch": "oklch(68.0% 0.208 28)",
+        "tonalRamp": ["oklch(15% 0.208 28)", "oklch(25% 0.208 28)", "oklch(35% 0.208 28)", "oklch(45% 0.208 28)", "oklch(58% 0.208 28)", "oklch(70% 0.208 28)", "oklch(82% 0.208 28)", "oklch(95% 0.208 28)"]
+      },
+      "warn": {
+        "role": "secondary",
+        "displayName": "Warn Amber",
+        "canonical": "#ffb224",
+        "oklch": "oklch(81.7% 0.164 76)",
+        "tonalRamp": ["oklch(15% 0.164 76)", "oklch(25% 0.164 76)", "oklch(35% 0.164 76)", "oklch(45% 0.164 76)", "oklch(58% 0.164 76)", "oklch(70% 0.164 76)", "oklch(82% 0.164 76)", "oklch(95% 0.164 76)"]
+      },
+      "live": {
+        "role": "secondary",
+        "displayName": "Live Green",
+        "canonical": "#4fd585",
+        "oklch": "oklch(78.0% 0.164 154)",
+        "tonalRamp": ["oklch(15% 0.164 154)", "oklch(25% 0.164 154)", "oklch(35% 0.164 154)", "oklch(45% 0.164 154)", "oklch(58% 0.164 154)", "oklch(70% 0.164 154)", "oklch(82% 0.164 154)", "oklch(95% 0.164 154)"]
+      },
+      "live-lamp": {
+        "role": "secondary",
+        "displayName": "Live Lamp",
+        "canonical": "#3f9e66",
+        "oklch": "oklch(62.8% 0.124 155)",
+        "tonalRamp": ["oklch(15% 0.124 155)", "oklch(25% 0.124 155)", "oklch(35% 0.124 155)", "oklch(45% 0.124 155)", "oklch(58% 0.124 155)", "oklch(70% 0.124 155)", "oklch(82% 0.124 155)", "oklch(95% 0.124 155)"]
+      },
+      "floor": {
+        "role": "neutral",
+        "displayName": "Raised Floor",
+        "canonical": "#2b2a27",
+        "oklch": "oklch(28.5% 0.006 92)",
+        "tonalRamp": ["oklch(15% 0.006 92)", "oklch(25% 0.006 92)", "oklch(35% 0.006 92)", "oklch(45% 0.006 92)", "oklch(58% 0.006 92)", "oklch(70% 0.006 92)", "oklch(82% 0.006 92)", "oklch(95% 0.006 92)"]
+      },
+      "floor-seam": {
+        "role": "neutral",
+        "displayName": "Floor Seam",
+        "canonical": "#252421",
+        "oklch": "oklch(26.0% 0.006 92)",
+        "tonalRamp": ["oklch(15% 0.006 92)", "oklch(25% 0.006 92)", "oklch(35% 0.006 92)", "oklch(45% 0.006 92)", "oklch(58% 0.006 92)", "oklch(70% 0.006 92)", "oklch(82% 0.006 92)", "oklch(95% 0.006 92)"]
+      },
+      "side": {
+        "role": "neutral",
+        "displayName": "Hall Side",
+        "canonical": "#191816",
+        "oklch": "oklch(20.9% 0.004 85)",
+        "tonalRamp": ["oklch(15% 0.004 85)", "oklch(25% 0.004 85)", "oklch(35% 0.004 85)", "oklch(45% 0.004 85)", "oklch(58% 0.004 85)", "oklch(70% 0.004 85)", "oklch(82% 0.004 85)", "oklch(95% 0.004 85)"]
+      },
+      "cabinet": {
+        "role": "neutral",
+        "displayName": "Powder Black",
+        "canonical": "#131210",
+        "oklch": "oklch(18.3% 0.004 85)",
+        "tonalRamp": ["oklch(15% 0.004 85)", "oklch(25% 0.004 85)", "oklch(35% 0.004 85)", "oklch(45% 0.004 85)", "oklch(58% 0.004 85)", "oklch(70% 0.004 85)", "oklch(82% 0.004 85)", "oklch(95% 0.004 85)"]
+      },
+      "cabinet-edge": {
+        "role": "neutral",
+        "displayName": "Cabinet Edge",
+        "canonical": "#3b3934",
+        "oklch": "oklch(34.5% 0.009 89)",
+        "tonalRamp": ["oklch(15% 0.009 89)", "oklch(25% 0.009 89)", "oklch(35% 0.009 89)", "oklch(45% 0.009 89)", "oklch(58% 0.009 89)", "oklch(70% 0.009 89)", "oklch(82% 0.009 89)", "oklch(95% 0.009 89)"]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Rail Black",
+        "canonical": "#0c0b0a",
+        "oklch": "oklch(15.0% 0.003 68)",
+        "tonalRamp": ["oklch(15% 0.003 68)", "oklch(25% 0.003 68)", "oklch(35% 0.003 68)", "oklch(45% 0.003 68)", "oklch(58% 0.003 68)", "oklch(70% 0.003 68)", "oklch(82% 0.003 68)", "oklch(95% 0.003 68)"]
+      },
+      "face": {
+        "role": "neutral",
+        "displayName": "Graphite Face",
+        "canonical": "#22211e",
+        "oklch": "oklch(24.8% 0.006 92)",
+        "tonalRamp": ["oklch(15% 0.006 92)", "oklch(25% 0.006 92)", "oklch(35% 0.006 92)", "oklch(45% 0.006 92)", "oklch(58% 0.006 92)", "oklch(70% 0.006 92)", "oklch(82% 0.006 92)", "oklch(95% 0.006 92)"]
+      },
+      "face-hi": {
+        "role": "neutral",
+        "displayName": "Face Lit",
+        "canonical": "#2d2c28",
+        "oklch": "oklch(29.3% 0.007 95)",
+        "tonalRamp": ["oklch(15% 0.007 95)", "oklch(25% 0.007 95)", "oklch(35% 0.007 95)", "oklch(45% 0.007 95)", "oklch(58% 0.007 95)", "oklch(70% 0.007 95)", "oklch(82% 0.007 95)", "oklch(95% 0.007 95)"]
+      },
+      "tape": {
+        "role": "neutral",
+        "displayName": "Tape",
+        "canonical": "#0f0e0d",
+        "oklch": "oklch(16.5% 0.003 68)",
+        "tonalRamp": ["oklch(15% 0.003 68)", "oklch(25% 0.003 68)", "oklch(35% 0.003 68)", "oklch(45% 0.003 68)", "oklch(58% 0.003 68)", "oklch(70% 0.003 68)", "oklch(82% 0.003 68)", "oklch(95% 0.003 68)"]
+      },
+      "lens": {
+        "role": "neutral",
+        "displayName": "Lens",
+        "canonical": "#0e0d0c",
+        "oklch": "oklch(16.0% 0.003 68)",
+        "tonalRamp": ["oklch(15% 0.003 68)", "oklch(25% 0.003 68)", "oklch(35% 0.003 68)", "oklch(45% 0.003 68)", "oklch(58% 0.003 68)", "oklch(70% 0.003 68)", "oklch(82% 0.003 68)", "oklch(95% 0.003 68)"]
+      },
+      "display": {
+        "role": "neutral",
+        "displayName": "Display",
+        "canonical": "#0a0908",
+        "oklch": "oklch(14.1% 0.003 69)",
+        "tonalRamp": ["oklch(15% 0.003 69)", "oklch(25% 0.003 69)", "oklch(35% 0.003 69)", "oklch(45% 0.003 69)", "oklch(58% 0.003 69)", "oklch(70% 0.003 69)", "oklch(82% 0.003 69)", "oklch(95% 0.003 69)"]
+      },
+      "display-lit": {
+        "role": "neutral",
+        "displayName": "Display Lit",
+        "canonical": "#2a1c04",
+        "oklch": "oklch(23.8% 0.044 78)",
+        "tonalRamp": ["oklch(15% 0.044 78)", "oklch(25% 0.044 78)", "oklch(35% 0.044 78)", "oklch(45% 0.044 78)", "oklch(58% 0.044 78)", "oklch(70% 0.044 78)", "oklch(82% 0.044 78)", "oklch(95% 0.044 78)"]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Silkscreen",
+        "canonical": "#ece9e1",
+        "oklch": "oklch(93.4% 0.011 90)",
+        "tonalRamp": ["oklch(15% 0.011 90)", "oklch(25% 0.011 90)", "oklch(35% 0.011 90)", "oklch(45% 0.011 90)", "oklch(58% 0.011 90)", "oklch(70% 0.011 90)", "oklch(82% 0.011 90)", "oklch(95% 0.011 90)"]
+      },
+      "text-dim": {
+        "role": "neutral",
+        "displayName": "Silkscreen Dim",
+        "canonical": "#b6b2a8",
+        "oklch": "oklch(76.4% 0.015 89)",
+        "tonalRamp": ["oklch(15% 0.015 89)", "oklch(25% 0.015 89)", "oklch(35% 0.015 89)", "oklch(45% 0.015 89)", "oklch(58% 0.015 89)", "oklch(70% 0.015 89)", "oklch(82% 0.015 89)", "oklch(95% 0.015 89)"]
+      },
+      "text-faint": {
+        "role": "neutral",
+        "displayName": "Silkscreen Faint",
+        "canonical": "#9a968c",
+        "oklch": "oklch(67.4% 0.015 89)",
+        "tonalRamp": ["oklch(15% 0.015 89)", "oklch(25% 0.015 89)", "oklch(35% 0.015 89)", "oklch(45% 0.015 89)", "oklch(58% 0.015 89)", "oklch(70% 0.015 89)", "oklch(82% 0.015 89)", "oklch(95% 0.015 89)"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#3d3b36",
+        "oklch": "oklch(35.3% 0.009 89)",
+        "tonalRamp": ["oklch(15% 0.009 89)", "oklch(25% 0.009 89)", "oklch(35% 0.009 89)", "oklch(45% 0.009 89)", "oklch(58% 0.009 89)", "oklch(70% 0.009 89)", "oklch(82% 0.009 89)", "oklch(95% 0.009 89)"]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Line Soft",
+        "canonical": "#312f2b",
+        "oklch": "oklch(30.6% 0.008 85)",
+        "tonalRamp": ["oklch(15% 0.008 85)", "oklch(25% 0.008 85)", "oklch(35% 0.008 85)", "oklch(45% 0.008 85)", "oklch(58% 0.008 85)", "oklch(70% 0.008 85)", "oklch(82% 0.008 85)", "oklch(95% 0.008 85)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "A figure read off a panel: meter percentages and single readings on the host bench." },
+      "headline": { "displayName": "Headline", "purpose": "Page title in the pinned header; 21px below 768px. On the overview it states the estate." },
+      "title": { "displayName": "Title", "purpose": "Section headings, rack titles on the host page, notice and empty-slot titles (16-20px)." },
+      "cabinet-title": { "displayName": "Cabinet Title", "purpose": "The stencil at the top of a cabinet, beside a faint tabular count." },
+      "plate": { "displayName": "Plate", "purpose": "Hostnames and rule titles on faceplate rows, cards and finder results; the 1U hostname on phones." },
+      "plate-1u": { "displayName": "Plate 1U", "purpose": "Hostname on a floor unit at 640px and up." },
+      "switch": { "displayName": "Switch", "purpose": "Latching switch labels." },
+      "body": { "displayName": "Body", "purpose": "Explanations, legend, empty-state copy; capped at 60-90ch." },
+      "input-touch": { "displayName": "Input (touch)", "purpose": "Field text below 640px and in the Find dialog, so iOS does not zoom." },
+      "label": { "displayName": "Label", "purpose": "Column heads, readout keys, table meta; hints at 12.5px." },
+      "tape": { "displayName": "Tape", "purpose": "Facet values on Dymo-style label tape." },
+      "diag": { "displayName": "Diag", "purpose": "Numerals in the diagnostic display; 16px at bench scale." },
+      "key": { "displayName": "Key", "purpose": "Key caps for keyboard shortcuts." },
+      "code": { "displayName": "Code", "purpose": "Commands and metric names, e.g. tsh ssh <host>." }
+    },
+    "shadows": [
+      { "name": "cabinet", "value": "inset 0 1px 0 color-mix(in srgb, white 6%, transparent), 0 10px 24px -12px rgb(0 0 0 / 0.7), 0 2px 4px rgb(0 0 0 / 0.35)", "purpose": "Every grouped panel: lit top edge plus a short real shadow onto the floor." },
+      { "name": "switch-pressed", "value": "inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 4px rgb(0 0 0 / 0.35)", "purpose": "A latching switch that sits proud when pressed." },
+      { "name": "faceplate-bevel", "value": "inset 0 1px 0 color-mix(in srgb, white 5%, transparent)", "purpose": "The only highlight a faceplate gets." },
+      { "name": "recess", "value": "inset 0 1px 2px rgb(0 0 0 / 0.6)", "purpose": "Fields and the copy-command well, cut into the panel." },
+      { "name": "pinned-header", "value": "0 6px 14px -10px rgb(0 0 0 / 0.8)", "purpose": "The header lifting off the content scrolling beneath it." },
+      { "name": "lamp-warn", "value": "0 0 3px 0.5px color-mix(in srgb, #ffb224 70%, transparent), inset 0 -1px 1px rgb(0 0 0 / 0.25)", "purpose": "Warn LED bloom." },
+      { "name": "lamp-alarm", "value": "0 0 4px 1px color-mix(in srgb, #ff5548 70%, transparent), inset 0 -1px 1px rgb(0 0 0 / 0.25)", "purpose": "Alarm LED bloom." },
+      { "name": "lamp-locate", "value": "0 0 4px 1px color-mix(in srgb, #6aa6ff 70%, transparent), inset 0 -1px 1px rgb(0 0 0 / 0.25)", "purpose": "Locate LED bloom." },
+      { "name": "lamp-live", "value": "inset 0 -1px 1px rgb(0 0 0 / 0.3), 0 0 0 1px #1d2a21", "purpose": "Healthy LED: lit, no bloom." },
+      { "name": "display-lit", "value": "inset 0 1px 1px rgb(0 0 0 / 0.6), 0 0 0 1px #5a3d0a, 0 0 6px -1px color-mix(in srgb, #ffb224 45%, transparent)", "purpose": "A diagnostic display holding a count." },
+      { "name": "backdrop", "value": "rgb(0 0 0 / 0.65)", "purpose": "Behind the Find-a-host dialog." }
+    ],
+    "motion": [
+      { "name": "control", "value": "150ms ease-out", "purpose": "Border, colour and background on fields, switches, nav links; opacity and background on floor units." },
+      { "name": "row-hover", "value": "120ms ease-out", "purpose": "Faceplate rows lighting to Face Lit on hover." },
+      { "name": "led-blink", "value": "1.4s steps(2, jump-none) infinite (50%: opacity 0.25)", "purpose": "Silent hosts' alarm lamp and the finder's loading locate lamp." },
+      { "name": "reduced-motion", "value": "0.01ms", "purpose": "prefers-reduced-motion collapses every animation and transition." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px", "purpose": "Below: top strip nav, 32px units, stacked bays, filters behind one switch, 40px controls and 16px inputs." },
+      { "name": "md", "value": "768px", "purpose": "Below (from sm): 56px icon rail. From: 208px sidebar, 28px gutters, 24px headline." },
+      { "name": "lg", "value": "1024px", "purpose": "Below: tables become one faceplate card per row. From: unit readout cabinet appears on hover." },
+      { "name": "xl", "value": "1280px", "purpose": "Role column appears on Hosts; URL cabinets go two-up." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Cabinet",
+      "kind": "card",
+      "refersTo": "cabinet",
+      "description": "The one container: every grouped panel is a cabinet. Header stencil and count, then a bay between cage-nut rails.",
+      "html": "<section class=\"ds-cabinet\"><header class=\"ds-cabinet-head\"><h2>AWS</h2><span><b>8</b> of 20</span></header><div class=\"ds-cabinet-bay\"><span class=\"ds-cabinet-rail\"></span><ul><li>celery-1</li><li>shop-1</li><li>cache-1</li></ul><span class=\"ds-cabinet-rail\"></span></div></section>",
+      "css": ".ds-cabinet { display: inline-block; background: var(--cabinet, #131210); border: 1px solid var(--cabinet-edge, #3b3934); border-radius: 4px; padding: 5px; box-shadow: inset 0 1px 0 color-mix(in srgb, white 6%, transparent), 0 10px 24px -12px rgb(0 0 0 / 0.7), 0 2px 4px rgb(0 0 0 / 0.35); } .ds-cabinet-head { display: flex; height: 32px; align-items: center; justify-content: space-between; gap: 24px; padding: 0 8px; font-family: var(--font-barlow-plate, 'Barlow Condensed'), var(--font-barlow, 'Barlow'), sans-serif; } .ds-cabinet-head h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.01em; color: var(--text, #ece9e1); } .ds-cabinet-head span { font-size: 13px; color: var(--text-faint, #9a968c); font-variant-numeric: tabular-nums; } .ds-cabinet-head b { font-weight: 400; color: var(--text, #ece9e1); } .ds-cabinet-bay { display: flex; background: var(--rail, #0c0b0a); } .ds-cabinet-rail { width: 9px; flex: none; background-color: var(--rail, #0c0b0a); background-image: linear-gradient(to bottom, transparent 0 6px, #26241f 6px 11px, transparent 11px 20px); background-size: 3px 20px; background-repeat: repeat-y; background-position: center 0; } .ds-cabinet-bay ul { list-style: none; margin: 0; padding: 1px 0; width: 194px; display: flex; flex-direction: column; gap: 1px; } .ds-cabinet-bay li { height: 19px; display: flex; align-items: center; padding-left: 6px; background: var(--face, #22211e); box-shadow: inset 0 1px 0 color-mix(in srgb, white 5%, transparent); font-family: var(--font-barlow-plate, 'Barlow Condensed'), sans-serif; font-size: 13px; font-weight: 500; color: var(--text, #ece9e1); }"
+    },
+    {
+      "name": "Faceplate (1U unit)",
+      "kind": "custom",
+      "refersTo": "faceplate-1u",
+      "description": "One host: metrics LED, locate LED, silkscreened hostname, optional silent tag, diagnostic display. Shown at rest, pointed, silent, lit with failed units, and filtered out (dark, hatch kept).",
+      "html": "<ul class=\"ds-unit-list\"><li><a class=\"ds-unit\" href=\"#\"><span class=\"ds-unit-led\" data-on=\"live\"></span><span class=\"ds-unit-led\"></span><span class=\"ds-unit-name\">api-2</span><span class=\"ds-unit-diag\"></span></a></li><li><a class=\"ds-unit\" data-here href=\"#\"><span class=\"ds-unit-led\" data-on=\"live\"></span><span class=\"ds-unit-led\" data-on=\"locate\"></span><span class=\"ds-unit-name\">kafka-1</span><span class=\"ds-unit-diag\">2</span></a></li><li><a class=\"ds-unit\" href=\"#\"><span class=\"ds-unit-led\" data-on=\"alarm\" data-blink></span><span class=\"ds-unit-led\"></span><span class=\"ds-unit-name\">celery-1</span><span class=\"ds-unit-tag\">silent</span><span class=\"ds-unit-diag\" data-unknown></span></a></li><li><a class=\"ds-unit\" data-off href=\"#\"><span class=\"ds-unit-led\"></span><span class=\"ds-unit-led\"></span><span class=\"ds-unit-name\">import-1</span><span class=\"ds-unit-diag\" data-unknown></span></a></li></ul>",
+      "css": ".ds-unit-list { list-style: none; margin: 0; padding: 1px 0; width: 194px; display: flex; flex-direction: column; gap: 1px; background: var(--rail, #0c0b0a); } .ds-unit { display: flex; height: 19px; align-items: center; gap: 4px; padding: 0 2px 0 6px; background: var(--face, #22211e); box-shadow: inset 0 1px 0 color-mix(in srgb, white 5%, transparent); text-decoration: none; transition: opacity 150ms ease-out, background-color 150ms ease-out; } .ds-unit:hover, .ds-unit[data-here] { background: var(--face-hi, #2d2c28); } .ds-unit:focus-visible { outline: 2px solid var(--locate, #6aa6ff); outline-offset: 1px; border-radius: 2px; } .ds-unit[data-off] { background: var(--rail, #0c0b0a); box-shadow: none; } .ds-unit-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-left: 2px; font-family: var(--font-barlow-plate, 'Barlow Condensed'), sans-serif; font-size: 13px; font-weight: 500; line-height: 1; letter-spacing: 0.004em; color: var(--text, #ece9e1); } .ds-unit[data-off] .ds-unit-name { color: var(--text-faint, #9a968c); } .ds-unit-led { width: 7px; height: 7px; flex: none; border-radius: 99px; background: #0e0d0c; box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.8), 0 0 0 1px #2c2a26; } .ds-unit-led[data-on='live'] { background: #3f9e66; box-shadow: inset 0 -1px 1px rgb(0 0 0 / 0.3), 0 0 0 1px #1d2a21; } .ds-unit-led[data-on='alarm'] { background: var(--alarm, #ff5548); box-shadow: 0 0 4px 1px color-mix(in srgb, #ff5548 70%, transparent), inset 0 -1px 1px rgb(0 0 0 / 0.25); } .ds-unit-led[data-on='locate'] { background: var(--locate, #6aa6ff); box-shadow: 0 0 4px 1px color-mix(in srgb, #6aa6ff 70%, transparent), inset 0 -1px 1px rgb(0 0 0 / 0.25); } .ds-unit-led[data-blink] { animation: ds-blink 1.4s steps(2, jump-none) infinite; } @keyframes ds-blink { 50% { opacity: 0.25; } } .ds-unit-tag { flex: none; border-radius: 2px; padding: 0 4px; background: var(--alarm, #ff5548); color: #1a0806; font-family: var(--font-barlow-plate, 'Barlow Condensed'), sans-serif; font-size: 11px; font-weight: 600; line-height: 13px; } .ds-unit-diag { display: inline-flex; align-items: center; justify-content: flex-end; min-width: 24px; height: 13px; padding: 0 4px; border-radius: 1px; background: #0a0908; box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.9), 0 0 0 1px #2a2824; font-family: var(--font-barlow-plate, 'Barlow Condensed'), sans-serif; font-size: 11px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--warn, #ffb224); } .ds-unit-diag:not(:empty) { background: #2a1c04; box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.6), 0 0 0 1px #5a3d0a, 0 0 6px -1px color-mix(in srgb, #ffb224 45%, transparent); } .ds-unit-diag[data-unknown] { background-color: #0a0908; background-image: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, #ece9e1 22%, transparent) 3px 4px); }"
+    },
+    {
+      "name": "LED lamps",
+      "kind": "custom",
+      "refersTo": "led",
+      "description": "A 7px lens. Unlit, live (dim, no bloom), warn, alarm, locate (blooming), unknown (empty ring) and hatched (not watching). Always beside words.",
+      "html": "<ul class=\"ds-led-legend\"><li><span class=\"ds-led\"></span>Nothing firing</li><li><span class=\"ds-led\" data-on=\"live\"></span><b>49</b> reporting</li><li><span class=\"ds-led\" data-on=\"unknown\"></span><b>28</b> unresolved</li><li><span class=\"ds-led\" data-on=\"alarm\"></span><b>0</b> silent</li><li><span class=\"ds-led\" data-on=\"warn\"></span>Pending</li><li><span class=\"ds-led\" data-on=\"locate\"></span>Current page</li><li><span class=\"ds-led ds-led-hatch\"></span>Paused, watching nothing</li></ul>",
+      "css": ".ds-led-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-family: var(--font-barlow, 'Barlow'), sans-serif; font-size: 14px; color: var(--text-dim, #b6b2a8); } .ds-led-legend li { display: flex; align-items: center; gap: 8px; } .ds-led-legend b { font-weight: 600; color: var(--text, #ece9e1); font-variant-numeric: tabular-nums; } .ds-led { display: inline-block; width: 7px; height: 7px; flex: none; border-radius: 99px; background: #0e0d0c; box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.8), 0 0 0 1px #2c2a26; } .ds-led[data-on='live'] { background: #3f9e66; box-shadow: inset 0 -1px 1px rgb(0 0 0 / 0.3), 0 0 0 1px #1d2a21; } .ds-led[data-on='warn'] { background: var(--warn, #ffb224); box-shadow: 0 0 3px 0.5px color-mix(in srgb, #ffb224 70%, transparent), inset 0 -1px 1px rgb(0 0 0 / 0.25); } .ds-led[data-on='alarm'] { background: var(--alarm, #ff5548); box-shadow: 0 0 4px 1px color-mix(in srgb, #ff5548 70%, transparent), inset 0 -1px 1px rgb(0 0 0 / 0.25); } .ds-led[data-on='locate'] { background: var(--locate, #6aa6ff); box-shadow: 0 0 4px 1px color-mix(in srgb, #6aa6ff 70%, transparent), inset 0 -1px 1px rgb(0 0 0 / 0.25); } .ds-led[data-on='unknown'] { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text-faint, #9a968c); } .ds-led-hatch { background-image: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, #ece9e1 22%, transparent) 3px 4px); background-size: 4px 4px; }"
+    },
+    {
+      "name": "Diagnostic display",
+      "kind": "custom",
+      "refersTo": "diag",
+      "description": "The small readout on a faceplate: empty and dark at zero, lit amber with a count, hatched when not measured, dark but still hatched when filtered out.",
+      "html": "<div class=\"ds-diag-row\"><span class=\"ds-diag\"></span><span class=\"ds-diag\">3</span><span class=\"ds-diag\" data-unknown></span><span class=\"ds-diag\" data-off data-unknown></span></div>",
+      "css": ".ds-diag-row { display: flex; gap: 12px; align-items: center; } .ds-diag { display: inline-flex; align-items: center; justify-content: flex-end; min-width: 24px; height: 13px; padding: 0 4px; border-radius: 1px; background: #0a0908; box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.9), 0 0 0 1px #2a2824; font-family: var(--font-barlow-plate, 'Barlow Condensed'), sans-serif; font-size: 11px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--warn, #ffb224); } .ds-diag:not(:empty) { background: #2a1c04; box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.6), 0 0 0 1px #5a3d0a, 0 0 6px -1px color-mix(in srgb, #ffb224 45%, transparent); } .ds-diag[data-unknown] { background-color: #0a0908; background-image: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, #ece9e1 22%, transparent) 3px 4px); } .ds-diag[data-off] { color: var(--text-faint, #9a968c); background-color: #0a0908; box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.9), 0 0 0 1px #2a2824; }"
+    },
+    {
+      "name": "Tape",
+      "kind": "chip",
+      "refersTo": "tape",
+      "description": "Dymo-style label tape for facet values: environment, product, role, cloud.",
+      "html": "<span class=\"ds-tape\">production</span> <span class=\"ds-tape\">bolt</span> <span class=\"ds-tape\">worker</span>",
+      "css": ".ds-tape { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 2px; background: var(--tape, #0f0e0d); box-shadow: inset 0 0 0 1px #2a2824; color: var(--text-dim, #b6b2a8); font-family: var(--font-barlow-plate, 'Barlow Condensed'), var(--font-barlow, 'Barlow'), sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; }"
+    },
+    {
+      "name": "Search field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Recessed like a panel cut-out. Locate-blue border on focus; a / key cap marks the shortcut.",
+      "html": "<label class=\"ds-field-wrap\"><svg class=\"ds-field-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input class=\"ds-field\" type=\"search\" placeholder=\"Find a host\"><kbd class=\"ds-field-kbd\">/</kbd></label>",
+      "css": ".ds-field-wrap { position: relative; display: block; width: 256px; } .ds-field-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-faint, #9a968c); pointer-events: none; } .ds-field { width: 100%; height: 36px; padding: 0 40px 0 36px; border-radius: 3px; background: var(--rail, #0c0b0a); border: 1px solid var(--cabinet-edge, #3b3934); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.6); color: var(--text, #ece9e1); font-family: var(--font-barlow, 'Barlow'), sans-serif; font-size: 14px; transition: border-color 150ms ease-out; } .ds-field::placeholder { color: var(--text-faint, #9a968c); } .ds-field:hover { border-color: #4a4842; } .ds-field:focus, .ds-field:focus-visible { outline: none; border-color: var(--locate, #6aa6ff); } .ds-field-kbd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); min-width: 20px; padding: 2px 5px; border-radius: 2px; background: var(--cabinet, #131210); box-shadow: inset 0 0 0 1px var(--cabinet-edge, #3b3934), 0 1px 0 #0a0908; color: var(--text-faint, #9a968c); font: 500 11.5px/1.3 var(--font-barlow, 'Barlow'), sans-serif; text-align: center; } @media (max-width: 639px) { .ds-field { height: 40px; font-size: 16px; } }"
+    },
+    {
+      "name": "Latching switch",
+      "kind": "button",
+      "refersTo": "switch",
+      "description": "The only button. Dark until pressed, then it sits proud with its LED on. Current-page variant for pagers.",
+      "html": "<div class=\"ds-switch-row\"><button class=\"ds-switch\" aria-pressed=\"false\"><span class=\"ds-switch-led\"></span>Every product</button><button class=\"ds-switch\" aria-pressed=\"true\"><span class=\"ds-switch-led\" data-on=\"locate\"></span>bolt <span class=\"ds-switch-n\">31</span></button><button class=\"ds-switch\" aria-current=\"page\">2</button><button class=\"ds-switch\" disabled>Next</button></div>",
+      "css": ".ds-switch-row { display: flex; gap: 4px; flex-wrap: wrap; } .ds-switch { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 3px; border: 1px solid transparent; background: transparent; color: var(--text-dim, #b6b2a8); font-family: var(--font-barlow-plate, 'Barlow Condensed'), var(--font-barlow, 'Barlow'), sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: border-color 150ms ease-out, color 150ms ease-out, background-color 150ms ease-out; } .ds-switch:hover { border-color: var(--line-soft, #312f2b); color: var(--text, #ece9e1); } .ds-switch:focus-visible { outline: 2px solid var(--locate, #6aa6ff); outline-offset: 2px; } .ds-switch[aria-pressed='true'] { background: var(--cabinet, #131210); border-color: var(--cabinet-edge, #3b3934); color: var(--text, #ece9e1); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 4px rgb(0 0 0 / 0.35); } .ds-switch[aria-current='page'] { background: var(--face-hi, #2d2c28); border-color: var(--cabinet-edge, #3b3934); color: var(--text, #ece9e1); min-width: 32px; justify-content: center; padding: 0 8px; font-variant-numeric: tabular-nums; } .ds-switch:disabled { opacity: 0.4; pointer-events: none; } .ds-switch-n { color: var(--text-faint, #9a968c); font-variant-numeric: tabular-nums; } .ds-switch-led { width: 7px; height: 7px; border-radius: 99px; background: #0e0d0c; box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.8), 0 0 0 1px #2c2a26; } .ds-switch-led[data-on='locate'] { background: var(--locate, #6aa6ff); box-shadow: 0 0 4px 1px color-mix(in srgb, #6aa6ff 70%, transparent), inset 0 -1px 1px rgb(0 0 0 / 0.25); } @media (max-width: 639px) { .ds-switch { height: 40px; padding: 0 12px; } }"
+    },
+    {
+      "name": "Sidebar navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Hall-side sidebar, 208px. Current section on Face Lit with its locate LED lit; counts in faint tabular figures.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Sections\"><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/></svg><span>Overview</span><span class=\"ds-nav-led\"></span></a><a class=\"ds-nav-link\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"8\" x=\"2\" y=\"2\" rx=\"2\" ry=\"2\"/><rect width=\"20\" height=\"8\" x=\"2\" y=\"14\" rx=\"2\" ry=\"2\"/><line x1=\"6\" x2=\"6.01\" y1=\"6\" y2=\"6\"/><line x1=\"6\" x2=\"6.01\" y1=\"18\" y2=\"18\"/></svg><span>Hosts</span><span class=\"ds-nav-n\">77</span></a><a class=\"ds-nav-link\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\"/><path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\"/><path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\"/></svg><span>Clusters</span></a></nav>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 1px; width: 184px; padding: 4px 12px; background: var(--side, #191816); } .ds-nav-link { display: flex; height: 36px; align-items: center; gap: 10px; padding: 0 10px; border-radius: 3px; color: var(--text-dim, #b6b2a8); font-family: var(--font-barlow, 'Barlow'), sans-serif; font-size: 14px; text-decoration: none; transition: background-color 150ms ease-out, color 150ms ease-out; } .ds-nav-link svg { flex: none; opacity: 0.8; } .ds-nav-link:hover { background: var(--face, #22211e); color: var(--text, #ece9e1); } .ds-nav-link:focus-visible { outline: 2px solid var(--locate, #6aa6ff); outline-offset: 2px; } .ds-nav-link[aria-current='page'] { background: var(--face-hi, #2d2c28); color: var(--text, #ece9e1); } .ds-nav-led { width: 7px; height: 7px; border-radius: 99px; background: var(--locate, #6aa6ff); box-shadow: 0 0 4px 1px color-mix(in srgb, #6aa6ff 70%, transparent), inset 0 -1px 1px rgb(0 0 0 / 0.25); } .ds-nav-n { margin-left: auto; font-size: 13px; color: var(--text-faint, #9a968c); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Empty slot",
+      "kind": "card",
+      "refersTo": "empty-slot",
+      "description": "A cabinet holding a rail-black slot with a full-width 8px hatched band across its top, a plate title and the next step. No side strips.",
+      "html": "<div class=\"ds-empty\"><div class=\"ds-empty-slot\"><span class=\"ds-empty-band\"></span><div class=\"ds-empty-body\"><p class=\"ds-empty-title\">No host matches</p><p class=\"ds-empty-text\">A narrow combination of filters can legitimately be empty. Clear the filters to see every host.</p><button class=\"ds-empty-action\">Clear filters</button></div></div></div>",
+      "css": ".ds-empty { max-width: 560px; background: var(--cabinet, #131210); border: 1px solid var(--cabinet-edge, #3b3934); border-radius: 4px; padding: 5px; box-shadow: inset 0 1px 0 color-mix(in srgb, white 6%, transparent), 0 10px 24px -12px rgb(0 0 0 / 0.7), 0 2px 4px rgb(0 0 0 / 0.35); } .ds-empty-slot { overflow: hidden; border-radius: 2px; background: var(--rail, #0c0b0a); } .ds-empty-band { display: block; height: 8px; width: 100%; background-image: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, #ece9e1 22%, transparent) 3px 4px); } .ds-empty-body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 24px; } .ds-empty-title { margin: 0; font-family: var(--font-barlow-plate, 'Barlow Condensed'), sans-serif; font-size: 17px; font-weight: 600; color: var(--text, #ece9e1); } .ds-empty-text { margin: 0; max-width: 60ch; font-family: var(--font-barlow, 'Barlow'), sans-serif; font-size: 14px; line-height: 1.625; color: var(--text-dim, #b6b2a8); } .ds-empty-action { margin-top: 8px; display: inline-flex; align-items: center; height: 32px; padding: 0 10px; border-radius: 3px; border: 1px solid var(--cabinet-edge, #3b3934); background: var(--cabinet, #131210); color: var(--text-dim, #b6b2a8); font-family: var(--font-barlow-plate, 'Barlow Condensed'), sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: border-color 150ms ease-out, color 150ms ease-out; } .ds-empty-action:hover { color: var(--text, #ece9e1); } .ds-empty-action:focus-visible { outline: 2px solid var(--locate, #6aa6ff); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Data-Centre Floor",
+    "overview": "MONTRA is drawn as a dim machine hall seen from the front of the racks. The page is a concrete raised floor with tile seams. One powder-black cabinet stands on it per cloud, and every host is a 1U graphite faceplate racked inside one, with its hostname silkscreened in Barlow Condensed. The only light in the room comes from LEDs and small lit displays, so light only ever comes from something that was measured. When the operator opens the overview they see every host at once. The legend line under the headline doubles as the totals. Faults show as amber and red lamps. Pointing at a unit lights its blue locate lamp and opens a readout, and from there the operator leaves for `tsh`.\n\nThe density is high and deliberately so: 77 hosts fit in the first viewport at 19px per unit, separated by 1px of rail-black. Healthy hardware is quiet. Green lamps are dimmed and have no bloom, so seventy of them sink into the plates and the few amber and red ones carry across the room. Anything that could not be measured is hatched, never dark and never zero. Neutrals lean warm, like powder-coat and concrete, so the four LED colours are the only saturated or cool things in view.\n\nThe overview has no stat-card row over a table. The floor itself is the map. Problems are carried by light, not by position, and a unit never moves when its state changes.",
+    "keyCharacteristics": [
+      "Warm near-black hardware on a seamed concrete floor; colour is signal only.",
+      "Two widths of one family: Barlow Condensed for anything printed on hardware, Barlow for prose.",
+      "LEDs in four colours plus an empty ring; hatching is the one mark for \"not measured\".",
+      "Physical depth: lit top edges, recessed fields, cabinets casting short real shadows.",
+      "Fixed slots: filters dim units in place and never move or hide them.",
+      "Small radii (1–4px), 1px seams, cage-nut rails."
+    ],
+    "rules": [
+      { "name": "The Measured Light Rule", "body": "Saturated colour comes only from a lamp or a lit display, so it only comes from something measured. Neutrals stay warm (hue 68–95, chroma ≤ 0.015). Never use a blue-grey neutral.", "section": "colors" },
+      { "name": "The Quiet Green Rule", "body": "A healthy lamp is lit at Live Lamp with no bloom. Only warn (3px), alarm (4px) and locate (4px) bloom. A green glow is never allowed.", "section": "colors" },
+      { "name": "The Lit Display Rule", "body": "A diagnostic display showing a count is lit. Its face turns Display Lit, its rim turns amber (#5a3d0a) and it gives off a 6px amber glow. An empty display stays dark. A zero is an empty dark display, never a printed \"0\".", "section": "colors" },
+      { "name": "The One Blue Rule", "body": "Locate blue means pointing, current or focused. It never stands for a status.", "section": "colors" },
+      { "name": "The Silkscreen Rule", "body": "Anything printed on hardware is Barlow Condensed: hostnames, cabinet and page titles, readings, tape, displays, switch labels. Sentences are Barlow.", "section": "typography" },
+      { "name": "The Sentence-Case Rule", "body": "There are no all-caps labels, no eyebrows and no letterspaced kickers. Tracking stays between −0.01em and +0.01em. A section is named by its title alone.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Every figure that can change is tabular: tables, plate text, counts, page numbers and times.", "section": "typography" },
+      { "name": "The Fixed Slot Rule", "body": "A unit's position is set by product and name, never by state or filter. State changes relight a lamp or a display and leave everything else where it was.", "section": "layout" },
+      { "name": "The Pinned Toolbar Rule", "body": "Every list page has a pinned header holding search and filters, sortable column heads pinned beneath it, and a pager that hides when everything fits on one page.", "section": "layout" },
+      { "name": "The Light-From-Above Rule", "body": "Highlights fall only on top edges (5–6% white, 1px inset). Inset shadow means recessed. Coloured shadow means something is emitting light.", "section": "elevation" },
+      { "name": "The One Unknown Rule", "body": "Hatching is the single mark for \"not measured\", and it survives every state. A filtered-out display goes dark but keeps its hatch, so a dark unknown can never pass for a dark zero. The only other unknown mark is the empty ring, which is the metrics lamp of an unresolved host (a lens with nothing in it, never \"off\").", "section": "shapes" },
+      { "name": "The Top Band Rule", "body": "Empty and not-measured slots carry a full-width hatched band 8px tall across the top of the slot. Never use side strips or coloured left borders.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do put every grouped panel in a cabinet: Powder Black, 1px Cabinet Edge frame, 4px radius, 5px inset, the Cabinet shadow.",
+      "Do keep healthy lamps at Live Lamp (#3f9e66) with no bloom, and let only warn, alarm and locate bloom.",
+      "Do light a diagnostic display amber when it holds a count, and leave it empty and dark at zero.",
+      "Do hatch anything not measured, and keep the hatch through every state, including filtered-out units.",
+      "Do dim filtered-out units in place (Rail Black plate, Faint silkscreen, lamps off) and update the cabinet's \"n of total\".",
+      "Do keep filters, sort and page in the URL with `history.replaceState`, and drop defaults from it.",
+      "Do give every list page a pinned header with search and filters, sortable heads pinned beneath it at `--head-h`, and a pager that hides when everything fits on one page.",
+      "Do turn tables into one faceplate card per row below 1024px, use a 56px icon rail from 640px to 767px, and fold the sidebar into a top strip below 640px.",
+      "Do make phone controls 40px tall and inputs 16px.",
+      "Do set anything printed on hardware in Barlow Condensed with tabular figures.",
+      "Do keep the 72px floor-tile seam grid on the page body as the floor itself."
+    ],
+    "donts": [
+      "Don't show an unknown as a zero, a dark lamp or an empty display. Use the hatch, or the empty ring for an unresolved metrics lamp.",
+      "Don't move, re-sort, hide or fade a unit to translucency when it is filtered out.",
+      "Don't bloom a healthy lamp or give green any glow.",
+      "Don't use locate blue for a status, or introduce any other blue or a cool grey neutral.",
+      "Don't mark an empty or not-measured slot with a side strip or coloured left border. The hatched band goes full width across the top.",
+      "Don't use all-caps labels, eyebrows or letterspaced kickers.",
+      "Don't put a stat-card row above the floor or above a list page's table. On the overview the legend line is the totals.",
+      "Don't add a filled primary button. Controls are latching switches.",
+      "Don't round hardware past 4px."
+    ]
+  }
+}
