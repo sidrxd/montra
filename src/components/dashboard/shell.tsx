@@ -1,21 +1,14 @@
 import Link from 'next/link'
 import { Suspense, type ReactNode } from 'react'
-import { Activity, Boxes, Globe, LogOut, Radar, Server, Settings as SettingsIcon, Siren, Layers, SquareTerminal, TriangleAlert, type LucideIcon } from 'lucide-react'
+import { LogOut, Settings as SettingsIcon, SquareTerminal } from 'lucide-react'
 import { getCurrentUser } from '@/lib/auth/dal'
+import { configuredSources } from '@/lib/config'
+import { sidebarFigures } from '@/lib/fleet'
 import { SignOutButton } from '@/components/auth/sign-out'
 import { ThemeSwitch } from './theme-switch'
 import { FindButton, HostFinder } from './host-finder'
-
-const NAV = [
-  { href: '/', label: 'Overview', icon: Activity },
-  { href: '/hosts', label: 'Hosts', icon: Server },
-  { href: '/alerts', label: 'Alerts', icon: Siren },
-  { href: '/uptime', label: 'Uptime', icon: Radar },
-  { href: '/problems', label: 'Problems', icon: TriangleAlert },
-  { href: '/urls', label: 'URLs', icon: Globe },
-  { href: '/containers', label: 'Containers', icon: Boxes },
-  { href: '/clusters', label: 'Clusters', icon: Layers },
-]
+import { ReportFigures } from './nav-figures'
+import { FootItem, FootLink, SideList, SideNav, StripItem, StripLink, StripList, StripNav } from './side-nav'
 
 /** The mark: a cabinet front with three units, one LED lit. */
 export function Mark() {
@@ -31,24 +24,17 @@ export function Mark() {
 }
 
 /**
- * The sidebar.
+ * The sidebar, drawn once by app/(app)/layout.tsx around every signed-in page.
  *
- * It stays because an operator moves between these views constantly. Each
- * section shows how many items it holds, so the size of the estate reads from
- * the nav alone; a section that cannot be measured shows no figure rather
- * than a zero.
+ * It stays because an operator moves between these views constantly, and it
+ * stays the same element: pages and their loading plates render beside it and
+ * never redraw it. Which section is lit comes from the address (side-nav.tsx),
+ * so no page can light the wrong one.
  *
- * The current page is marked the way a technician finds a server in a dark
- * row: its blue locate LED is on.
+ * Everything that reads the session sits in its own boundary, so the rest of
+ * the sidebar is there before the session has been read.
  */
-export function Shell({
-  children, current = '/', counts = {}, status,
-}: {
-  children: ReactNode
-  current?: string
-  counts?: Partial<Record<string, number | null>>
-  status?: ReactNode
-}) {
+export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen">
       <a
@@ -59,9 +45,10 @@ export function Shell({
       </a>
 
       {/* A full sidebar from md; between sm and md, a laptop window split beside
-          a terminal, it narrows to an icon rail rather than disappearing. */}
-      <aside className="sticky top-0 hidden h-screen w-14 shrink-0 flex-col border-r border-line-soft bg-side sm:flex md:w-[208px]">
-        <Link href="/" aria-label="MONTRA overview" className="flex h-16 items-center justify-center gap-2.5 md:justify-start md:px-5">
+          a terminal, it narrows to an icon rail rather than disappearing. On a short
+          window its rows tighten, and past that it scrolls: Sign out is never cut off. */}
+      <aside className="sticky top-0 hidden h-screen w-14 shrink-0 flex-col overflow-y-auto border-r border-line-soft bg-side [scrollbar-width:none] sm:flex md:w-[208px]">
+        <Link href="/" aria-label="MONTRA overview" className="flex h-16 shrink-0 items-center justify-center gap-2.5 md:justify-start md:px-5 short:h-14">
           <Mark />
           <span className="font-plate hidden text-[19px] font-semibold tracking-[0.06em] text-text md:inline">MONTRA</span>
         </Link>
@@ -71,46 +58,22 @@ export function Shell({
         </div>
 
         <nav className="flex flex-col gap-px px-2 pt-1 md:px-3" aria-label="Sections">
-          {NAV.map(({ href, label, icon: Icon }) => {
-            const active = href === current
-            const n = counts[href]
-            return (
-              <Link
-                key={href}
-                href={href}
-                title={label}
-                aria-current={active ? 'page' : undefined}
-                aria-label={typeof n === 'number' ? `${label}, ${n}` : label}
-                className={[
-                  'relative flex h-10 items-center justify-center gap-2.5 rounded-[3px] text-[14px] transition-colors duration-150 md:h-9 md:justify-start md:px-2.5',
-                  active ? 'bg-face-hi text-text' : 'text-text-dim hover:bg-face hover:text-text',
-                ].join(' ')}
-              >
-                <Icon className="size-4 shrink-0 opacity-80" aria-hidden />
-                <span className="hidden md:inline">{label}</span>
-                {active && <span className="led absolute right-1.5 top-1.5 md:static" data-on="locate" aria-hidden />}
-                {typeof n === 'number' && (
-                  <span className="tnum ml-auto hidden text-[13px] text-text-faint md:inline" aria-hidden>{n}</span>
-                )}
-              </Link>
-            )
-          })}
+          <Suspense fallback={<SideList current={null} />}><SideNav /></Suspense>
         </nav>
 
-        <div className="mt-auto flex flex-col items-center gap-1 border-t border-line-soft py-3 md:hidden">
-          <Suspense fallback={null}><TerminalLink current={current} /></Suspense>
-          <SettingsLink current={current} />
-          <ThemeSwitch compact />
-        </div>
-        <div className="mt-auto hidden border-t border-line-soft px-3 pb-5 pt-3 md:block">
-          <Suspense fallback={null}><TerminalLink current={current} /></Suspense>
-          <SettingsLink current={current} />
-          <div className="mt-3 px-1">
-            <ThemeSwitch />
-            <div className="mt-3 text-[12px] leading-relaxed text-text-faint">{status}</div>
+        <div className="mt-auto flex flex-col items-center gap-1 border-t border-line-soft py-3 md:block md:px-3 md:pb-5 md:pt-3 md:short:pb-3">
+          <Suspense fallback={null}><TerminalLink /></Suspense>
+          <Suspense fallback={<FootItem {...SETTINGS} />}><FootLink {...SETTINGS} /></Suspense>
+          <div className="md:hidden"><ThemeSwitch compact /></div>
+          <div className="hidden md:block">
+            <div className="mt-3 px-1">
+              <ThemeSwitch />
+              <div className="mt-3 min-h-[20px] text-[12px] leading-relaxed text-text-faint">
+                <Suspense fallback={null}><SourceStatus /></Suspense>
+              </div>
+            </div>
+            <Suspense fallback={<div className="mt-4 h-[41px] border-t border-line-soft" />}><SignedIn /></Suspense>
           </div>
-          {/* Its own boundary: the loading skeleton draws this sidebar too, and is prerendered. */}
-          <Suspense fallback={null}><SignedIn /></Suspense>
         </div>
       </aside>
 
@@ -129,71 +92,42 @@ export function Shell({
             </div>
           </div>
           <nav aria-label="Sections" className="flex gap-1 overflow-x-auto px-3 pb-2">
-            {NAV.map(({ href, label }) => <StripLink key={href} href={href} label={label} active={href === current} />)}
-            <Suspense fallback={null}><TerminalStripLink current={current} /></Suspense>
-            <StripLink href="/settings" label="Settings" active={current === '/settings'} />
+            <Suspense fallback={<StripList current={null} />}><StripNav /></Suspense>
+            <Suspense fallback={null}><TerminalStripLink /></Suspense>
+            <Suspense fallback={<StripItem href="/settings" label="Settings" />}><StripLink href="/settings" label="Settings" /></Suspense>
           </nav>
         </div>
         <main id="content" tabIndex={-1} className="flex min-w-0 flex-1 flex-col outline-none">{children}</main>
       </div>
       <HostFinder />
+      <Suspense fallback={null}><FirstFigures /></Suspense>
     </div>
   )
 }
 
-/** Tools sit with the room's controls at the foot of the sidebar, not among the views. */
-function FootLink({ href, label, icon: Icon, active }: { href: string; label: string; icon: LucideIcon; active: boolean }) {
-  return (
-    <Link
-      href={href}
-      title={label}
-      aria-current={active ? 'page' : undefined}
-      className={[
-        'relative flex h-10 w-10 items-center justify-center gap-2.5 rounded-[3px] text-[14px] transition-colors duration-150 md:h-9 md:w-full md:justify-start md:px-2.5',
-        active ? 'bg-face-hi text-text' : 'text-text-dim hover:bg-face hover:text-text',
-      ].join(' ')}
-    >
-      <Icon className="size-4 shrink-0 opacity-80" aria-hidden />
-      <span className="hidden md:inline">{label}</span>
-      {active && <span className="led absolute right-1.5 top-1.5 md:static" data-on="locate" aria-hidden />}
-    </Link>
-  )
-}
-
-function SettingsLink({ current }: { current: string }) {
-  return <FootLink href="/settings" label="Settings" icon={SettingsIcon} active={current === '/settings'} />
-}
+const SETTINGS = { href: '/settings', label: 'Settings', icon: <SettingsIcon className="size-4 shrink-0 opacity-80" aria-hidden /> }
 
 /** Admins only: the terminal reaches servers, so it is not shown to viewers at all. */
-async function TerminalLink({ current }: { current: string }) {
+async function TerminalLink() {
   const me = await getCurrentUser()
   if (me?.role !== 'admin') return null
-  return <FootLink href="/terminal" label="Terminal" icon={SquareTerminal} active={current === '/terminal'} />
+  return <FootLink href="/terminal" label="Terminal" icon={<SquareTerminal className="size-4 shrink-0 opacity-80" aria-hidden />} />
 }
 
-function StripLink({ href, label, active }: { href: string; label: string; active: boolean }) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? 'page' : undefined}
-      className={[
-        'flex h-9 shrink-0 items-center gap-2 rounded-[3px] px-3 text-[14px]',
-        active ? 'bg-face-hi text-text' : 'text-text-dim',
-      ].join(' ')}
-    >
-      {active && <span className="led" data-on="locate" aria-hidden />}
-      {label}
-    </Link>
-  )
-}
-
-async function TerminalStripLink({ current }: { current: string }) {
+async function TerminalStripLink() {
   const me = await getCurrentUser()
   if (me?.role !== 'admin') return null
-  return <StripLink href="/terminal" label="Terminal" active={current === '/terminal'} />
+  return <StripLink href="/terminal" label="Terminal" />
 }
 
-/** Who is at the console, and the way out. Reads the session, so it streams with the page. */
+/** Figures for the pages that do not read the fleet themselves. Never redirects: the page decides that. */
+async function FirstFigures() {
+  if (!(await getCurrentUser())) return null
+  const r = await sidebarFigures()
+  return r && <ReportFigures {...r} />
+}
+
+/** Who is at the console, and the way out. */
 async function SignedIn() {
   const me = await getCurrentUser()
   if (!me) return null
@@ -210,12 +144,12 @@ async function SignedIn() {
   )
 }
 
-export { TopBar, PageFrame } from './frame'
-
-/** Which sources are feeding the page, at the foot of the sidebar. The time
- *  they were read sits by the Refresh control instead, next to the act that changes it. */
-export function SourceStatus({ metrics, kuma = false }: { metrics: boolean; kuma?: boolean }) {
-  const read = ['Teleport', metrics && 'Grafana', kuma && 'Uptime Kuma'].filter(Boolean) as string[]
+/** Which sources are connected, at the foot of the sidebar. The time they were
+ *  read sits by the Refresh control instead, next to the act that changes it. */
+async function SourceStatus() {
+  if (!(await getCurrentUser())) return null
+  const { metrics, uptimeKuma } = await configuredSources()
+  const read = ['Teleport', metrics && 'Grafana', uptimeKuma && 'Uptime Kuma'].filter(Boolean) as string[]
   const said = read.length === 1 ? `${read[0]} only` : `${read.slice(0, -1).join(', ')} and ${read.at(-1)}`
   return (
     <span className="flex items-center gap-2 text-text-dim">

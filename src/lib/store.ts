@@ -53,7 +53,7 @@ function serverSecret(): Buffer {
 }
 
 /** A purpose-bound key, so the session key and the encryption key are never the same bytes. */
-export function derivedKey(purpose: 'session' | 'settings'): Buffer {
+export function derivedKey(purpose: 'session' | 'settings' | 'code-ticket' | 'recovery'): Buffer {
   return Buffer.from(hkdfSync('sha256', serverSecret(), 'montra', `montra/${purpose}/v1`, 32))
 }
 

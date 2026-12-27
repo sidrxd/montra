@@ -18,7 +18,7 @@ const SEGMENTS = 20
  *
  * Every other page answers "what is this host doing". This one answers "is
  * this one machine or thirty", which is the difference between a ticket and an
- * incident: a unit failing on 37 hosts is invisible one host at a time.
+ * incident: a unit failing on many hosts is invisible one host at a time.
  */
 export function ProblemsView({
   units, filesystems, diskWarn, title, sub, right, banner,

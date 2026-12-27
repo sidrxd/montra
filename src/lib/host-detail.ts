@@ -5,6 +5,31 @@ import { requireUser } from './auth/dal'
 import type { Container, Host } from './types'
 import { candidateNames } from './fleet'
 
+/**
+ * A unit systemd reports as failed. Times are milliseconds.
+ *
+ * failedAt, stoppedAt and startedAt are systemd's own timestamps, read from systemd_exporter:
+ * exact however long ago it happened, kept by systemd since the last boot. A one-shot service
+ * (Type=oneshot, usually run by a timer) never enters systemd's "active" state even when it
+ * succeeds, so for those stoppedAt and startedAt are null and say nothing; failingSince, from
+ * metrics history, is the useful figure there.
+ */
+export interface FailedUnit {
+  name: string
+  /** systemd's Type= for services: simple, oneshot, forking, notify... Null if not reported. */
+  serviceType: string | null
+  /** When it last entered the failed state (for a one-shot job: when its last run failed). */
+  failedAt: number | null
+  /** When it last stopped running. Null when it has not been active since the host booted. */
+  stoppedAt: number | null
+  /** When it last started running. Null when it has not been active since the host booted. */
+  startedAt: number | null
+  /** Start of the current unbroken run of "failed" in metrics history. */
+  failingSince: number | null
+  /** True when that run goes back to the first sample, so the failure is at least this old. */
+  failingSinceIsFloor: boolean
+}
+
 export interface HostDetail {
   /** Null when metrics exist under this name but no Teleport node matches it. */
   host: Host | null
@@ -22,7 +47,11 @@ export interface HostDetail {
     memTotalGb: number | null
     rootDiskPct: number | null
   }
-  failedUnits: string[]
+  failedUnits: FailedUnit[]
+  /** When the host last booted, if systemd_exporter reports it (milliseconds). */
+  bootedAt: number | null
+  /** When these figures were read (milliseconds); durations on the page count from here. */
+  readAt: number
   containers: Container[]
   vhosts: string[]
   errors: string[]
@@ -32,7 +61,7 @@ export interface HostDetail {
  * Everything known about one host.
  *
  * Teleport is the source of identity; metrics are looked up by matching the
- * instance label. When no instance matches — true for roughly 28 of 77 nodes,
+ * instance label. When no instance matches — true for many nodes,
  * because the OS hostname and the Teleport name differ — the page shows what
  * Teleport knows and says plainly that the rest is unresolved. It does not
  * render zeroes.
@@ -80,6 +109,8 @@ export async function getHostDetail(idOrName: string): Promise<HostDetail | null
       cpuBusyPct: null, memUsedPct: null, memTotalGb: null, rootDiskPct: null,
     },
     failedUnits: [],
+    bootedAt: null,
+    readAt: Date.now(),
     containers: [],
     vhosts: [],
     errors,
@@ -120,12 +151,45 @@ export async function getHostDetail(idOrName: string): Promise<HostDetail | null
     safe(`round((1 - node_filesystem_avail_bytes{instance="${inst}",mountpoint="/"} / node_filesystem_size_bytes{instance="${inst}",mountpoint="/"}) * 100)`),
   ])
 
-  let failedUnits: string[] = []
+  let failedUnits: FailedUnit[] = []
+  let bootedAt: number | null = null
   let containers: Container[] = []
   let vhosts: string[] = []
   try {
-    const f = await query(`systemd_unit_state{instance="${inst}",state="failed"} == 1`)
-    failedUnits = f.map((r) => r.metric.name).filter(Boolean).sort()
+    const failing = `(systemd_unit_state{instance="${inst}",state="failed"} == 1)`
+    // systemd's own timestamps for just the failed units; 0 means "not since boot".
+    const stamp = (m: string) => query(`${m}{instance="${inst}"} and on (name) ${failing}`).catch(() => [])
+    // From metrics history (MetricsQL): the last time the failed flag changed is when the
+    // current failure began, unless it never changed, in which case it is the first sample.
+    const state = `systemd_unit_state{instance="${inst}",state="failed"}`
+    const [f, entered, exited, started, boot, info, changed, first] = await Promise.all([
+      query(failing),
+      stamp('systemd_unit_inactive_enter_time_seconds'),
+      stamp('systemd_unit_active_exit_time_seconds'),
+      stamp('systemd_unit_active_enter_time_seconds'),
+      safe(`max(systemd_boot_time_seconds{instance="${inst}"})`),
+      stamp('systemd_unit_info'),
+      query(`tlast_change_over_time(${state}[30d]) and on (name) ${failing}`).catch(() => []),
+      query(`tfirst_over_time(${state}[30d]) and on (name) ${failing}`).catch(() => []),
+    ])
+    const ms = (rows: Array<{ metric: Record<string, string>; value: number }>, name: string) => {
+      const v = rows.find((r) => r.metric.name === name)?.value
+      return v && v > 1e9 ? Math.round(v * 1000) : null
+    }
+    const names = [...new Set(f.map((r) => r.metric.name).filter(Boolean))].sort()
+    failedUnits = names.map((name) => {
+      const since = ms(changed, name)
+      const firstSeen = ms(first, name)
+      return {
+        name,
+        serviceType: info.find((r) => r.metric.name === name)?.metric.service_type || null,
+        failedAt: ms(entered, name), stoppedAt: ms(exited, name), startedAt: ms(started, name),
+        failingSince: since,
+        // Within two scrapes of the first sample: no change was seen, only the series starting.
+        failingSinceIsFloor: since != null && firstSeen != null && since - firstSeen < 120_000,
+      }
+    })
+    bootedAt = boot && boot > 1e9 ? Math.round(boot * 1000) : null
   } catch { /* leave empty; the page says metrics are partial via errors */ }
   try {
     const c = await query(`container_last_seen{instance="${inst}",name!=""}`)
@@ -146,6 +210,7 @@ export async function getHostDetail(idOrName: string): Promise<HostDetail | null
       uptimeDays: uptime, load1, cores, cpuBusyPct: cpu,
       memUsedPct: mem, memTotalGb: memTotal, rootDiskPct: disk,
     },
-    failedUnits, containers, vhosts, errors,
+    failedUnits, bootedAt, containers, vhosts, errors,
+    readAt: Date.now(),
   }
 }

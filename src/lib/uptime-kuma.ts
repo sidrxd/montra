@@ -14,7 +14,8 @@ import { requireUser } from './auth/dal'
  *
  * The endpoint takes HTTP basic auth where the password is an API key and the
  * username is ignored. Until a key exists Kuma accepts the admin password there
- * instead; this app never holds that.
+ * instead; this app never holds that. Adding a monitor is separate, and needs a
+ * sign-in: see lib/kuma/write.ts.
  */
 
 export type MonitorStatus = 'up' | 'down' | 'pending' | 'maintenance'
@@ -30,6 +31,8 @@ export interface UptimeMonitor {
   status: MonitorStatus | null
   /** Last check, milliseconds. Null when Kuma has none. */
   responseMs: number | null
+  /** How much of the last 24 hours it was up, 0 to 1. */
+  upDay: number | null
   /** Days until the certificate expires; null for monitors without TLS. */
   certDays: number | null
   certValid: boolean | null
@@ -88,6 +91,7 @@ export function monitorsFrom(text: string): UptimeMonitor[] {
         hostname: fromUrl ?? (host ? host.toLowerCase() : null),
         status: null,
         responseMs: null,
+        upDay: null,
         certDays: null,
         certValid: null,
       }
@@ -97,10 +101,22 @@ export function monitorsFrom(text: string): UptimeMonitor[] {
     if (!Number.isFinite(v)) continue
     if (s.name === 'monitor_status') m.status = STATUS[String(v)] ?? null
     else if (s.name === 'monitor_response_time') m.responseMs = v >= 0 ? v : null
+    else if (s.name === 'monitor_uptime_ratio') { if (l.window === '1d') m.upDay = v }
     else if (s.name === 'monitor_cert_days_remaining') m.certDays = v
     else if (s.name === 'monitor_cert_is_valid') m.certValid = v === 1
   }
   return [...byId.values()]
+}
+
+/**
+ * Where a person opens Uptime Kuma, or null when all that is known is this
+ * server's own way in (a tunnel on 127.0.0.1), which no browser elsewhere can use.
+ */
+export async function kumaPage(): Promise<string | null> {
+  const { url, publicUrl } = (await getConfig()).uptimeKuma
+  if (publicUrl.value) return publicUrl.value.replace(/\/+$/, '')
+  const host = urlHost(url.value)
+  return host && host !== 'localhost' && !host.startsWith('127.') ? url.value.replace(/\/+$/, '') : null
 }
 
 export async function getUptime(): Promise<Uptime> {
@@ -109,6 +125,11 @@ export async function getUptime(): Promise<Uptime> {
   await io()
   // Close to the data: nothing is read for a visitor who is not signed in.
   await requireUser()
+  return readUptime()
+}
+
+/** The same for MONTRA's own background work, where nobody is signed in. Never for a page or a route. */
+export async function readUptime(): Promise<Uptime> {
   const kuma = (await getConfig()).uptimeKuma
   const url = kuma.url.value
   const apiKey = kuma.apiKey.value

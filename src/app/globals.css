@@ -2,6 +2,8 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* A laptop window too short for the whole sidebar at its usual size. */
+@custom-variant short (@media (max-height: 789px));
 
 /*
   Rack elevation.
@@ -103,6 +105,23 @@
   --seg-live: var(--live);
   --seg-warn: var(--warn);
   --seg-alarm: var(--alarm);
+  /* The bench's instrument displays (history charts). A display is a recessed window; what is
+     drawn in it is light. Traces with a limit take the meter's segment colours by position on
+     the scale; the rest are phosphor at four measured intensities, each 15+ OKLab dE from the
+     next (and from an unlit segment), the faintest 3.4:1 on the display. */
+  --scope: #0a0908;
+  --scope-edge: #2a2824;
+  --scope-inset: rgb(0 0 0 / 0.9);
+  --scope-grid: #1d1c19;
+  --scope-base: #34322d;
+  --ink-1: #f9f6f0;
+  --ink-2: #c6c3bd;
+  --ink-3: #95928d;
+  --ink-4: #67655f;
+  --ink-off: #1c1b19;
+  --ink-off-edge: #262421;
+  /* Lit traces past a limit give off light at night; in daylight a display does not glow. */
+  --trace-glow: 0.6;
   --field: var(--rail);
   --field-inset: rgb(0 0 0 / 0.6);
   --field-hover: #4a4842;
@@ -170,6 +189,18 @@
   --seg-live: #2e9a5b;
   --seg-warn: #e39b12;
   --seg-alarm: #dc3a27;
+  --scope: #efede8;
+  --scope-edge: #cdc9c0;
+  --scope-inset: rgb(70 60 40 / 0.16);
+  --scope-grid: #e0ddd6;
+  --scope-base: #bdb8ae;
+  --ink-1: #0d0b07;
+  --ink-2: #312f2a;
+  --ink-3: #5a5752;
+  --ink-4: #86837d;
+  --ink-off: #dad6cd;
+  --ink-off-edge: #ccc8bf;
+  --trace-glow: 0;
   --field: #fbfaf8;
   --field-inset: rgb(70 60 40 / 0.12);
   --field-hover: #a29d93;
@@ -327,6 +358,12 @@
       var(--face);
     box-shadow: inset 0 1px 0 var(--bevel);
   }
+  /* A line of text still to come. */
+  .ghost { display: block; border-radius: 2px; background: color-mix(in srgb, var(--text-faint) 26%, transparent); }
+  /* Plates dim one after another (--i is a plate's place in the row), so a page
+     that is still reading is seen to be working. Transform and layout stay put. */
+  .blank, .ghost { animation: blank-read 1.8s ease-in-out calc(var(--i, 0) * 70ms) infinite; }
+  @keyframes blank-read { 50% { opacity: 0.45; } }
 
   /* Not measured. One mark, used everywhere a figure cannot be stood behind. */
   .hatch { background-image: var(--hatch); }
@@ -476,6 +513,13 @@
     color: var(--text-faint);
     font: 500 11.5px/1.3 var(--font-barlow), sans-serif;
     text-align: center;
+  }
+
+  /* An instrument display: a window recessed into the faceplate. */
+  .scope {
+    background: var(--scope);
+    border-radius: 2px;
+    box-shadow: inset 0 1px 2px var(--scope-inset), 0 0 0 1px var(--scope-edge);
   }
 
   dialog::backdrop { background: var(--backdrop); }

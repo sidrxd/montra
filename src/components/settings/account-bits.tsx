@@ -3,9 +3,10 @@ import { ChevronRight } from 'lucide-react'
 import { Empty } from '@/components/dashboard/empty'
 import type { Account } from '@/lib/auth/users'
 
-/** Admins first, then viewers; each by name. */
+/** Admins, then operators, then viewers; each by name. */
 export function sortAccounts(list: Account[]): Account[] {
-  return [...list].sort((a, b) => (a.role === b.role ? a.username.localeCompare(b.username) : a.role === 'admin' ? -1 : 1))
+  const rank = { admin: 0, operator: 1, viewer: 2 } as const
+  return [...list].sort((a, b) => rank[a.role] - rank[b.role] || a.username.localeCompare(b.username))
 }
 
 export function addedBy(a: Account) {

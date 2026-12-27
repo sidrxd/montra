@@ -1,4 +1,4 @@
-# UX review — MONTRA dashboard (then named Fleet), 2026-12-15
+# UX review — MONTRA dashboard (then named Fleet)
 
 ## What this is, and what it is not
 

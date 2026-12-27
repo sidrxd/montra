@@ -5,7 +5,6 @@ const CLOUD_NAME: Record<string, string> = {
   aws: 'AWS',
   digitalocean: 'DigitalOcean',
   contabo: 'Contabo',
-  bacloud: 'Bacloud',
   e2e: 'E2E Networks',
   onprem: 'On-prem',
   oracle: 'Oracle Cloud',

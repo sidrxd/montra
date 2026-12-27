@@ -27,7 +27,7 @@ function sectionSource(values: Value[], none: string): string {
 }
 
 export async function connectionsView() {
-  const { grafana: g, uptimeKuma: k, teleport: t } = await getConfig()
+  const { grafana: g, uptimeKuma: k, teleport: t, digitalocean: d } = await getConfig()
   const saved = readSaved()
   return {
     teleport: {
@@ -47,24 +47,37 @@ export async function connectionsView() {
       hasSaved: Boolean(saved.grafana),
       url: g.url.value,
       tokenSet: Boolean(g.token.value),
+      alertsTokenSet: Boolean(g.alertsToken.value),
       metricsDatasourceUid: g.metricsDatasourceUid.value,
       logsDatasourceUid: g.logsDatasourceUid.value,
       fields: [
         { label: 'Address', source: g.url.source },
         { label: 'Service account token', source: g.token.source },
+        { label: 'Alert-editing token', source: g.alertsToken.source },
         { label: 'Metrics datasource', source: g.metricsDatasourceUid.source },
         { label: 'Logs datasource', source: g.logsDatasourceUid.source },
       ] satisfies FieldSource[],
     },
     kuma: {
       source: sectionSource([k.url, k.apiKey], 'Not connected'),
-      hasSaved: Boolean(saved.uptimeKuma),
+      hasSaved: [k.url, k.apiKey, k.publicUrl].some((v) => v.source === 'saved'),
       url: k.url.value,
+      publicUrl: k.publicUrl.value,
       keySet: Boolean(k.apiKey.value),
+      /** Who MONTRA is signed in as, for adding monitors. Never the session itself. */
+      session: k.session.value ? { user: k.sessionUser.value, since: k.sessionSince.value, by: k.sessionBy.value } : null,
       fields: [
         { label: 'Address', source: k.url.source },
         { label: 'API key', source: k.apiKey.source },
+        { label: 'Address people open', source: k.publicUrl.source },
+        { label: 'Sign-in for adding monitors', source: k.session.source },
       ] satisfies FieldSource[],
+    },
+    digitalocean: {
+      source: sectionSource([d.token], 'Not connected'),
+      hasSaved: d.token.source === 'saved',
+      tokenSet: Boolean(d.token.value),
+      fields: [{ label: 'Read-only token', source: d.token.source }] satisfies FieldSource[],
     },
   }
 }

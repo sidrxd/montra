@@ -13,8 +13,11 @@ export function SourceBanner({ errors }: { errors: string[] }) {
           {errors.length === 1 ? 'A source' : `${errors.length} sources`} could not be read, so some figures are not measured.
         </p>
         <ul className="space-y-1">
-          {errors.map((e) => (
-            <li key={e} className="truncate text-[13px] text-text-dim">{e}</li>
+          {errors.map((e, i) => (
+            // Two sources failing identically (four "metrics: TypeError: fetch
+            // failed" lines is normal when the tunnel is down) would otherwise share
+            // a key, which React treats as an error.
+            <li key={`${i}-${e}`} className="truncate text-[13px] text-text-dim">{e}</li>
           ))}
         </ul>
       </div>

@@ -10,7 +10,7 @@ web
 
 The two or three engineers who run a server estate. They know every host by name.
 They open MONTRA on a laptop next to a terminal, during normal work and during incidents, and
-on a phone when they are on call and something has fired. (Confirmed 2026-12-15.)
+on a phone when they are on call and something has fired.
 
 ## Product Purpose
 
@@ -36,26 +36,35 @@ zero.
 
 ## Capabilities and Constraints
 
-- Pages: Overview, Hosts, host detail, Alerts, URLs, Containers. Clusters is a placeholder: the
+- Pages: Overview, Hosts, host detail (with history: CPU, memory, network, disk I/O, load, disk space,
+  pressure and connections over 1 h to 30 d, rings for where CPU time, memory and traffic go, and container
+  usage), Alerts (with its own pages for rules, silences, contact points,
+  routing, mute timings, templates, changes and settings), URLs, Containers. Clusters is a placeholder: the
   Kubernetes cluster has no metrics in this stack yet.
 - Facets come straight from Teleport labels: cloud, environment, product, role. A host belongs to
   all four at once; none is primary.
-- Real figures on 2026-12-15: 77 hosts, 49 reporting, 28 unresolved, 77 alert rules (14 firing,
-  26 paused), 173 server names.
-- Identity gap: Teleport names and metrics instance names differ on 28 hosts
+- Identity gap: Teleport names and metrics instance names differ on many hosts
   (celery-1 reports as ip-10-0-1-23). Unresolved is a coverage gap, never an outage.
 - The dashboards are read-only: MONTRA itself never changes a server and holds no access of its own.
-- One exception, chosen 2026-12-16: the **terminal** (admins only). It runs `tsh` and nothing else, as
+- One exception: the **terminal** (admins only). It runs `tsh` and nothing else, as
   the signed-in person's own Teleport identity, which they sign into inside the terminal once a day; it is
   kept for them alone until it expires, they run tsh logout, or they sign out of MONTRA.
   What they do there is theirs, under their Teleport roles, and Teleport records it under their name.
-- Behind its own sign-in (since 2026-12-15). Admins connect sources and manage accounts in
-  Settings; viewers read. First run is guarded by a one-time setup code from the server log.
+- A second exception: **alerting configuration**. MONTRA writes Grafana's alert
+  rules, contact points, routing, mute timings, templates and silences, with a separate Editor-role
+  token, so that every alert can be configured from MONTRA alone. It still never touches a server.
+  Every write is read back and checked, recorded with a diff and an undo, and announced.
+- Third-party checks: scheduled, cheapest-possible calls to the services the team depends on
+  (cloud, maps, messaging, push, payments, AI, KYC, ops tools), with keys held encrypted in MONTRA, to catch
+  expired keys, used-up balances and quotas, and outages before customers do.
+- Behind its own sign-in. Three roles: admins connect sources, manage accounts and
+  change alerting; operators (on call) also pause rules and silence alerts; viewers read. First run is
+  guarded by a one-time setup code from the server log.
 
 ## Brand Commitments
 
-- Name: MONTRA, always in capitals. (Renamed from Fleet by the user, 2026-12-15.)
-- A left sidebar for navigation stays. (User decision, 2026-12-15.)
+- Name: MONTRA, always in capitals.
+- A left sidebar for navigation stays.
 - The user's bar: "it should be beautiful". The previous dark build was rejected as not good
   enough.
 

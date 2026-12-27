@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
-import { getFleet, navCounts } from '@/lib/fleet'
-import { Shell, SourceStatus } from './shell'
+import { getFleet, type FleetData } from '@/lib/fleet'
 import { SourceBanner } from './source-banner'
+import { FleetFigures } from './fleet-figures'
 import { Refresh } from './refresh'
 
-export type Fleet = Awaited<ReturnType<typeof getFleet>>
+export type Fleet = FleetData
 
 /** The parts every page header and body carry, built once here. */
 export interface Chrome {
@@ -15,29 +15,19 @@ export interface Chrome {
 }
 
 /**
- * Every page carries the same sidebar, the same refresh control and the same
- * source warning, so moving between sections never changes where those live.
- * The page itself decides its header, because the header holds its search.
+ * Every page built on the fleet carries the same refresh control and the same
+ * source warning. The page itself decides its header, because the header holds
+ * its search. The sidebar is not here: it is the layout's.
  */
-export async function PageShell({
-  current, children,
-}: {
-  current: string
-  children: (data: Fleet, chrome: Chrome) => ReactNode
-}) {
+export async function PageShell({ children }: { children: (data: Fleet, chrome: Chrome) => ReactNode }) {
   const data = await getFleet()
-  const { summary, errors, sources } = data
-
   return (
-    <Shell
-      current={current}
-      counts={navCounts(data)}
-      status={<SourceStatus metrics={sources.metrics} kuma={sources.uptimeKuma} />}
-    >
+    <>
+      <FleetFigures fleet={data} />
       {children(data, {
-        right: <Refresh at={summary.generatedAt} />,
-        banner: <SourceBanner errors={errors} />,
+        right: <Refresh at={data.summary.generatedAt} />,
+        banner: <SourceBanner errors={data.errors} />,
       })}
-    </Shell>
+    </>
   )
 }

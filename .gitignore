@@ -50,3 +50,6 @@ next-env.d.ts
 # Design-review working files: screenshots of live data and tool logs, not part of MONTRA
 /.impeccable/review/
 /.impeccable/questions/
+
+# Data folders of test instances: accounts, keys, scan results. Never commit.
+/.montra-*/

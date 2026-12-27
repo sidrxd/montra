@@ -15,7 +15,8 @@ export function AddAccountForm() {
         <label htmlFor="acc-role" className="text-[13px] text-text-dim">Role</label>
         <select id="acc-role" name="role" defaultValue={state.values?.role ?? 'viewer'} data-set className="field w-full">
           <option value="viewer">Viewer: reads the dashboards</option>
-          <option value="admin">Admin: also connections, accounts and the terminal</option>
+          <option value="operator">Operator: also silences and pauses alerts (on call)</option>
+          <option value="admin">Admin: also alert configuration, connections, accounts and the terminal</option>
         </select>
       </div>
       <Field id="acc-password" label="Starting password" name="password" type="password" required minLength={12} autoComplete="new-password" hint="At least 12 characters. They can change it after signing in." />

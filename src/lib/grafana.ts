@@ -33,18 +33,42 @@ async function gf<T>(path: string, init?: RequestInit): Promise<T> {
  * Deliberate: it means this app needs one credential and no direct network path
  * to VictoriaMetrics, whose port is firewalled to an explicit allowlist. Adding
  * this app's address to that allowlist would be a second thing to maintain, and
- * an allowlist that silently drops a quiet client has already cost this fleet
- * four days of blindness on one host.
+ * an allowlist that silently drops a quiet client leaves a host unwatched.
  */
-export async function query(promql: string): Promise<Array<{ metric: Record<string, string>; value: number }>> {
-  const uid = (await getConfig()).grafana.metricsDatasourceUid.value
-  if (!uid) throw new SourceError('metrics', 'No metrics datasource is chosen. An admin can set it in Settings.')
+export async function query(promql: string, at?: number): Promise<Array<{ metric: Record<string, string>; value: number }>> {
+  const uid = await metricsUid()
   const params = new URLSearchParams({ query: promql })
+  if (at != null) params.set('time', String(at))
   const data = await gf<{ status: string; data?: { result?: Array<{ metric: Record<string, string>; value: [number, string] }> } }>(
     `/api/datasources/proxy/uid/${uid}/api/v1/query?${params.toString()}`,
   )
   if (data.status !== 'success') throw new SourceError('metrics', 'Query was rejected by the datasource.')
   return (data.data?.result ?? []).map((r) => ({ metric: r.metric, value: Number(r.value[1]) }))
+}
+
+async function metricsUid(): Promise<string> {
+  const uid = (await getConfig()).grafana.metricsDatasourceUid.value
+  if (!uid) throw new SourceError('metrics', 'No metrics datasource is chosen. An admin can set it in Settings.')
+  return uid
+}
+
+/**
+ * A PromQL range query, through the same datasource proxy. Times are unix seconds; each series
+ * comes back as [seconds, value] pairs, with steps that had no reading simply absent.
+ */
+export async function queryRange(
+  promql: string, start: number, end: number, step: number,
+): Promise<Array<{ metric: Record<string, string>; values: Array<[number, number]> }>> {
+  const uid = await metricsUid()
+  const params = new URLSearchParams({ query: promql, start: String(start), end: String(end), step: String(step) })
+  const data = await gf<{ status: string; data?: { result?: Array<{ metric: Record<string, string>; values: Array<[number, string]> }> } }>(
+    `/api/datasources/proxy/uid/${uid}/api/v1/query_range?${params.toString()}`,
+  )
+  if (data.status !== 'success') throw new SourceError('metrics', 'Query was rejected by the datasource.')
+  return (data.data?.result ?? []).map((r) => ({
+    metric: r.metric,
+    values: r.values.map(([t, v]) => [Number(t), Number(v)] as [number, number]),
+  }))
 }
 
 /** A single scalar, or null when the query returned nothing. Never 0 as a stand-in. */

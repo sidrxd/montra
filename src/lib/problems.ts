@@ -26,8 +26,7 @@ export interface Problems {
 /**
  * Units that are failed on cloud VMs by design, not by fault.
  *
- * Taken from the exclusions this estate already agreed in CHECKLIST.md rather
- * than invented here: firmware refresh and IPMI have no hardware to talk to on a
+ * Firmware refresh and IPMI have no hardware to talk to on a
  * droplet, and snapd's apparmor unit fails harmlessly on several images. Marking
  * them keeps them visible — hiding a known-benign failure is how a real one
  * later gets mistaken for it — but sorts them below everything else.

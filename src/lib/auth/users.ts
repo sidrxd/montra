@@ -12,7 +12,15 @@ import { burnPasswordCheck, hashPassword, passwordProblem, verifyPassword } from
  * identity, signed in inside the terminal: MONTRA holds no access of its own.
  */
 
-export type Role = 'admin' | 'viewer'
+export type Role = 'admin' | 'operator' | 'viewer'
+
+/** In order of what each may do: a viewer reads; an operator also silences and pauses alerts (on call); an admin does everything. */
+export const ROLES: Role[] = ['admin', 'operator', 'viewer']
+export const ROLE_WORDS: Record<Role, string> = {
+  admin: 'Admin: connections, accounts, alert configuration and the terminal',
+  operator: 'Operator: reads, and silences or pauses alerts (on call)',
+  viewer: 'Viewer: reads the dashboards',
+}
 
 export interface StoredUser {
   username: string
@@ -21,6 +29,10 @@ export interface StoredUser {
   sessionVersion: number
   createdAt: string
   createdBy: string
+  /** Two-step sign-in. The secret is sealed with the server key; recovery codes are kept only as hashes. */
+  totp?: { secret: string; enabledAt: string; lastStep: number; recovery: string[] }
+  /** A secret shown to its owner but not yet proven with a code. */
+  totpPending?: string
 }
 
 /** What leaves this module: never the hash. */
@@ -29,6 +41,7 @@ export interface Account {
   role: Role
   createdAt: string
   createdBy: string
+  twoStep: boolean
 }
 
 interface UsersFile { version: 1; users: StoredUser[] }
@@ -40,7 +53,7 @@ function load(): UsersFile {
 }
 
 function toAccount(u: StoredUser): Account {
-  return { username: u.username, role: u.role, createdAt: u.createdAt, createdBy: u.createdBy }
+  return { username: u.username, role: u.role, createdAt: u.createdAt, createdBy: u.createdBy, twoStep: Boolean(u.totp) }
 }
 
 export function hasUsers(): boolean {
@@ -118,6 +131,17 @@ export async function authenticate(username: string, password: string): Promise<
     return null
   }
   return (await verifyPassword(password, u.passwordHash)) ? u : null
+}
+
+/** Change one account in a single synchronous step. Returns the changed account. */
+export function patchUser(username: string, fn: (u: StoredUser) => void): StoredUser {
+  const file = load()
+  const users = file.users.map((u) => ({ ...u }))
+  const u = users.find((x) => x.username === username)
+  if (!u) throw new UserError(`There is no account called ${username}.`)
+  fn(u)
+  writeJson(FILE, { ...file, users })
+  return u
 }
 
 export class UserError extends Error {}

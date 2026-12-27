@@ -5,10 +5,12 @@ import Link from 'next/link'
 import type { ServiceUrl } from '@/lib/types'
 import type { MonitorStatus } from '@/lib/uptime-kuma'
 import type { ProbeResult } from '@/lib/probes'
-import { KUMA_LABEL, KumaLamp } from './uptime-bits'
+import { KUMA_LABEL, KumaLamp, ProbeLamp, probeWord } from './uptime-bits'
+import { domainOf } from '@/lib/domain'
 import { PageFrame } from './frame'
 import { Empty } from './empty'
 import { FilterSelect, Pager, SearchField, Toolbar, facet, paginate, scrollToList } from './controls'
+import { checkableName, missingNames } from '@/lib/kuma/plan'
 import { useUrlState } from '@/lib/url-state'
 import { cn } from '@/lib/utils'
 
@@ -24,17 +26,6 @@ const COVER_LABEL: Record<Cover, string> = {
   probe: 'Probed by Grafana',
   'no-kuma': 'Not in Uptime Kuma',
   'no-probe': 'Not probed by Grafana',
-}
-
-function probeWord(p: ProbeResult) {
-  if (p.ok) return p.status ? `passing, ${p.status}` : 'passing'
-  return p.status ? `failing, ${p.status}` : 'failing, no answer'
-}
-
-/** A probed name's lamp. Not probed is a dark lens: the check is not fitted, which is known, not unknown. */
-function ProbeLamp({ result }: { result: ProbeResult | undefined }) {
-  if (!result) return <span className="led" aria-hidden />
-  return <span className="led" data-on={result.ok ? 'live' : 'alarm'} data-blink={!result.ok || undefined} aria-hidden />
 }
 
 /** Only the exceptions get words, so a healthy column stays quiet and a failing name says why. */
@@ -55,34 +46,17 @@ function Exceptions({ kuma, probe }: { kuma: MonitorStatus | null | undefined; p
   )
 }
 
-/** Country suffixes that are not domains themselves: app.example.net.in belongs to example.net.in, not net.in. */
-const TWO_PART_SUFFIXES = new Set(['co.in', 'net.in', 'org.in', 'firm.in', 'gen.in', 'ind.in', 'co.uk', 'org.uk', 'com.au'])
-
-/**
- * The registrable domain a name belongs to, for the domain filter:
- * api.example.com → example.com, app.example.net.in → example.net.in.
- * Bare IPs and dotless names (localhost) are grouped, not split into fragments like "41.235".
- */
-function domainOf(name: string) {
-  const n = name.replace(/^\*\./, '').toLowerCase()
-  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(n) || n.includes(':')) return 'IP address'
-  const parts = n.split('.')
-  if (parts.length < 2) return 'No domain'
-  const two = parts.slice(-2).join('.')
-  return TWO_PART_SUFFIXES.has(two) && parts.length > 2 ? parts.slice(-3).join('.') : two
-}
-
 /**
  * Every server_name nginx serves, grouped by the host serving it.
  *
  * Grouped rather than flat because the operational question is almost always
- * "what does this host answer for", and a bare list of 173 names has no
+ * "what does this host answer for", and a bare list of names has no
  * structure to scan. Hosts are ordered by how much they serve, so the busiest
  * front doors are read first. Paging is by host, so a host's names are never
  * split across two pages.
  */
 export function UrlList({
-  urls, watch, probe, title, sub, right, banner,
+  urls, watch, probe, canAdd = false, title, sub, right, banner,
 }: {
   urls: ServiceUrl[]
   /** Server name -> what Uptime Kuma last saw there. Null when Uptime Kuma is
@@ -92,6 +66,8 @@ export function UrlList({
   /** Server name -> Grafana's blackbox probe result. Null when the probes could
    *  not be read, under the same rule: no lamp slot at all, never a dark one. */
   probe?: Record<string, ProbeResult> | null
+  /** Offer to add what Uptime Kuma does not watch. */
+  canAdd?: boolean
   title: string
   sub?: ReactNode
   right?: ReactNode
@@ -147,6 +123,12 @@ export function UrlList({
   const clear = () => set({ q: '', host: '', tld: '', cover: '', page: '1' })
   const coverActive = Boolean(coverTest[s.cover as Cover])
 
+  // Fewer than the Coverage filter counts: a name once however many hosts serve it, and public names only.
+  const missing = useMemo(() => (canAdd && watch ? missingNames(urls, new Set(Object.keys(watch))).missing.length : 0), [canAdd, urls, watch])
+  const addHref = `/uptime/add${s.host || s.tld ? `?${new URLSearchParams({ ...(s.host && { host: s.host }), ...(s.tld && { tld: s.tld }) })}` : ''}`
+  // On a list of gaps each name gets its own way to be added; anywhere else that would only be noise.
+  const showAdd = missing > 0 && coverActive && (s.cover === 'no-kuma' || s.cover === 'neither')
+
   const toolbar = (
     <Toolbar
       search={<SearchField value={s.q} onChange={(q) => set({ q, page: '1' })} label="Find a server name" placeholder="Find a server name" />}
@@ -168,6 +150,12 @@ export function UrlList({
   return (
     <PageFrame title={title} sub={sub} right={right} toolbar={toolbar}>
       {banner}
+      {missing > 0 && (
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px] text-text-dim">
+          <span><span className="tnum text-text">{missing}</span> public {missing === 1 ? 'name is' : 'names are'} not in Uptime Kuma.</span>
+          <Link href={addHref} className="switch border-cabinet-edge bg-cabinet text-text">Add missing</Link>
+        </p>
+      )}
       {groups.length === 0 ? (
         <Empty
           title="No server name matches"
@@ -207,8 +195,11 @@ export function UrlList({
                             )}
                           </span>
                         )}
-                        <span className="min-w-0 break-all">{n}</span>
+                        <span className="min-w-0 flex-1 break-all">{n}</span>
                         <Exceptions kuma={st} probe={pr} />
+                        {showAdd && checkableName(n) && (
+                          <Link href={`/uptime/add?${new URLSearchParams({ q: n.toLowerCase(), pick: n.toLowerCase() })}`} aria-label={`Add ${n} to Uptime Kuma`} className="shrink-0 pl-1 text-[13px] text-locate hover:underline">Add</Link>
+                        )}
                         <span className="sr-only">
                           {watch && `, Uptime Kuma: ${kumaSays}`}
                           {probe && `, Grafana probe: ${probeSays}`}

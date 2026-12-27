@@ -18,7 +18,7 @@ import { appendLine, dataDir } from '../store'
  *   - by `tsh logout`, which empties it.
  * Teleport itself expires the certificates inside (12 hours here), whatever MONTRA does.
  *
- * The trade-off, chosen 2026-12-16: while someone is signed in, their MONTRA
+ * The trade-off: while someone is signed in, their MONTRA
  * session can reach what their Teleport roles allow, until Teleport expires it.
  */
 
@@ -41,6 +41,29 @@ export function forgetTeleport(username: string, reason: string) {
   if (!existsSync(/* turbopackIgnore: true */ dir)) return
   rmSync(/* turbopackIgnore: true */ dir, { recursive: true, force: true })
   audit(username, 'terminal.teleport-forgotten', reason)
+}
+
+/**
+ * This account's folder as it already stands, for a read-only look at whether
+ * they are signed in.
+ *
+ * Deliberately not `openTeleportHome`: that one creates the folder and stamps
+ * its marker, and the marker's mtime is what the day-unused expiry is measured
+ * from. A page that merely displays someone's sign-in state must not extend
+ * that sign-in by being looked at — least of all a page that auto-refreshes.
+ * Returns null when there is nothing, or when what is there belongs to an older
+ * session version and `openTeleportHome` would wipe it anyway.
+ */
+export function peekTeleportHome(username: string, sessionVersion: number): string | null {
+  const dir = homeOf(username)
+  if (!existsSync(/* turbopackIgnore: true */ dir)) return null
+  try {
+    const marker = readFileSync(/* turbopackIgnore: true */ path.join(dir, MARKER), 'utf8').trim()
+    if (marker !== String(sessionVersion)) return null
+  } catch {
+    return null
+  }
+  return dir
 }
 
 /**

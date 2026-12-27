@@ -1,46 +1,43 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { ChevronRight } from 'lucide-react'
-import { Shell, PageFrame, SourceStatus } from '@/components/dashboard/shell'
-import type { Crumb } from '@/components/dashboard/frame'
-import { configuredSources } from '@/lib/config'
+import { PageFrame, type Crumb } from '@/components/dashboard/frame'
+import { LinkLamp } from '@/components/dashboard/link-lamp'
+import { Ghost, GhostCabs, Reading } from '@/components/dashboard/skeleton'
 import { visibleGroups, type SettingsGroup, type SettingsKey } from './sections'
 
 /**
- * Every Settings page: the main sidebar with Settings lit, a header with its
- * breadcrumbs, and on wide screens the settings menu beside the content. The
+ * Every Settings page: a header with its breadcrumbs, and on wide screens the settings menu beside the content. The
  * hub passes no `current` and gets no menu, because it is the menu.
  */
-export async function SettingsFrame({
+export function SettingsFrame({
   current, isAdmin, title, crumbs, sub, right, children,
 }: {
   current?: SettingsKey
-  isAdmin: boolean
+  /** Null while the session is being read: admin-only entries keep their place unnamed. */
+  isAdmin: boolean | null
   title: ReactNode
   crumbs?: Crumb[]
   sub?: ReactNode
   right?: ReactNode
   children: ReactNode
 }) {
-  const sources = await configuredSources()
   return (
-    <Shell current="/settings" status={<SourceStatus metrics={sources.metrics} kuma={sources.uptimeKuma} />}>
-      <PageFrame title={title} crumbs={crumbs} sub={sub} right={right}>
-        {current ? (
-          <div className="lg:grid lg:grid-cols-[208px_minmax(0,1fr)] lg:gap-7">
-            <SettingsMenu groups={visibleGroups(isAdmin)} current={current} />
-            <div className="min-w-0 max-w-[880px] space-y-5">{children}</div>
-          </div>
-        ) : (
-          <div className="max-w-[880px] space-y-5">{children}</div>
-        )}
-      </PageFrame>
-    </Shell>
+    <PageFrame title={title} crumbs={crumbs} sub={sub} right={right}>
+      {current ? (
+        <div className="lg:grid lg:grid-cols-[208px_minmax(0,1fr)] lg:gap-7">
+          <SettingsMenu groups={visibleGroups(isAdmin ?? true)} hideAdmin={isAdmin === null} current={current} />
+          <div className="min-w-0 max-w-[880px] space-y-5">{children}</div>
+        </div>
+      ) : (
+        <div className="max-w-[880px] space-y-5">{children}</div>
+      )}
+    </PageFrame>
   )
 }
 
 /** The settings menu, wide screens only: on a phone the hub is the menu and the breadcrumb leads back to it. */
-function SettingsMenu({ groups, current }: { groups: SettingsGroup[]; current: SettingsKey }) {
+function SettingsMenu({ groups, current, hideAdmin }: { groups: SettingsGroup[]; current: SettingsKey; hideAdmin: boolean }) {
   return (
     <nav aria-label="Settings" className="sticky top-[calc(var(--head-h)+20px)] hidden self-start lg:block">
       <div className="space-y-5">
@@ -52,6 +49,7 @@ function SettingsMenu({ groups, current }: { groups: SettingsGroup[]; current: S
             <ul className="flex flex-col gap-px">
               {g.items.map((i) => {
                 const active = i.key === current
+                if (i.adminOnly && hideAdmin && !active) return <li key={i.key} className="flex h-9 items-center px-2.5"><Ghost className="h-3 w-20" /></li>
                 return (
                   <li key={i.key}>
                     <Link
@@ -63,7 +61,7 @@ function SettingsMenu({ groups, current }: { groups: SettingsGroup[]; current: S
                       ].join(' ')}
                     >
                       {i.title}
-                      {active && <span className="led ml-auto" data-on="locate" aria-hidden />}
+                      <LinkLamp active={active} className="ml-auto" />
                     </Link>
                   </li>
                 )
@@ -110,5 +108,14 @@ export function SettingsCabinet({
         ))}
       </ul>
     </section>
+  )
+}
+
+/** The same frame while the settings are read: the menu works already. */
+export function SettingsSkeleton({ titles, n, ...frame }: Omit<Parameters<typeof SettingsFrame>[0], 'children' | 'right' | 'isAdmin'> & { titles?: string[]; n?: number }) {
+  return (
+    <SettingsFrame {...frame} isAdmin={null} right={<Reading what="settings" />}>
+      <GhostCabs titles={titles} n={n} />
+    </SettingsFrame>
   )
 }

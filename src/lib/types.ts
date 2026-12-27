@@ -1,5 +1,5 @@
 // Shapes are taken from the real sources, not invented:
-//   - TeleportNode mirrors `tsh ls --format=json` on this cluster (77 nodes, verified).
+//   - TeleportNode mirrors `tsh ls --format=json`.
 //   - Label keys are the ones actually present; the fleet's own taxonomy is the IA.
 
 /** Raw entry as `tsh ls --format=json` emits it. */
@@ -20,8 +20,8 @@ export interface TeleportNodeRaw {
   }
 }
 
-/** The fleet's own label taxonomy. Values observed on 2026-12-15. */
-export type Cloud = 'aws' | 'bacloud' | 'contabo' | 'digitalocean' | 'e2e' | 'onprem' | 'oracle' | 'other-vps'
+/** The fleet's own label taxonomy. */
+export type Cloud = 'aws' | 'contabo' | 'digitalocean' | 'e2e' | 'onprem' | 'oracle' | 'other-vps'
 export type Environment = 'production' | 'staging' | 'beta' | 'test' | 'unknown'
 export type Role =
   | 'analytics' | 'application' | 'cache' | 'databases' | 'ftp' | 'gateway' | 'geo'
@@ -48,7 +48,7 @@ export interface Host {
    *   null  - could not be determined; see reportingNote
    *
    * null is common and must never be rendered as "silent". Teleport's hostname
-   * and the OS hostname differ on roughly 28 hosts here (celery-1 reports as
+   * and the OS hostname differ on many hosts (celery-1 reports as
    * ip-10-0-1-23, vps-1 as tracking), so a failed match says nothing about
    * whether that host is delivering.
    */

@@ -1,3 +1,4 @@
+import type { ProbeResult } from '@/lib/probes'
 import type { MonitorStatus, UptimeMonitor } from '@/lib/uptime-kuma'
 import { cn } from '@/lib/utils'
 
@@ -40,7 +41,7 @@ export function responseText(ms: number | null) {
   return ms < 10 ? `${ms.toFixed(1)} ms` : `${Math.round(ms).toLocaleString('en')} ms`
 }
 
-/** Kuma's own warning points are 21 and 7 days (set on 2026-12-09). */
+/** Kuma's own warning points are 21 and 7 days. */
 export function CertText({ m }: { m: UptimeMonitor }) {
   if (m.certValid === false) return <span className="font-semibold text-alarm">Invalid</span>
   if (m.certDays == null) return <span className="text-text-faint">—</span>
@@ -53,4 +54,16 @@ export function CertText({ m }: { m: UptimeMonitor }) {
 export function targetIfDifferent(m: UptimeMonitor) {
   const bare = (v: string) => v.replace(/^https?:\/\//, '').replace(/\/$/, '').toLowerCase()
   return m.target && bare(m.target) !== bare(m.name) ? m.target : null
+}
+
+/** A Grafana probe result in words. */
+export function probeWord(p: Pick<ProbeResult, 'ok' | 'status'>) {
+  if (p.ok) return p.status ? `passing, ${p.status}` : 'passing'
+  return p.status ? `failing, ${p.status}` : 'failing, no answer'
+}
+
+/** A probed name's lamp. Not probed is a dark lens: the check is not fitted, which is known, not unknown. */
+export function ProbeLamp({ result }: { result: Pick<ProbeResult, 'ok' | 'status'> | null | undefined }) {
+  if (!result) return <span className="led" aria-hidden />
+  return <span className="led" data-on={result.ok ? 'live' : 'alarm'} data-blink={!result.ok || undefined} aria-hidden />
 }

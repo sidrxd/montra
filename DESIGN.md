@@ -25,6 +25,13 @@ colors:
   text-faint: "#9a968c"
   line: "#3d3b36"
   line-soft: "#312f2b"
+  scope: "#0a0908"
+  scope-grid: "#1d1c19"
+  ink-1: "#f9f6f0"
+  ink-2: "#c6c3bd"
+  ink-3: "#95928d"
+  ink-4: "#67655f"
+  ink-off: "#1c1b19"
 typography:
   display:
     fontFamily: "Barlow Condensed, Barlow, ui-sans-serif, sans-serif"
@@ -232,6 +239,10 @@ components:
     typography: "{typography.key}"
     rounded: "{rounded.sm}"
     padding: "2px 5px"
+  instrument-display:
+    backgroundColor: "{colors.scope}"
+    rounded: "{rounded.sm}"
+    height: "182px"
   empty-slot:
     backgroundColor: "{colors.rail}"
     textColor: "{colors.text-dim}"
@@ -399,11 +410,14 @@ The estate has two independent watchers, and the dashboard keeps them distinct r
 Uptime Kuma is read directly from its `/metrics` with a read-only API key, never through Grafana, so its view survives exactly the outage it exists to catch. Where it appears:
 - **Firing cabinet**: an "Uptime Kuma" shelf above the "Grafana rules" shelf. Outside comes first, because "customers cannot reach it" outranks "here is why", and the shelf is short enough to stay in the first screen on a phone. Down and pending monitors are listed; up monitors collapse into one quiet "N up" footnote.
 - **Uptime page** (`/uptime`): every monitor, down first, with search, status switches, type and certificate filters, sortable columns and a pager.
+- **Add monitors page** (`/uptime/add`, admins): one typed address (a web address, or host:port for a port), or any of the names nginx serves that no monitor covers. The sign-in it needs is asked for in place of the form, once; until then the list still shows, without checkboxes. The names left out because they are not public (`localhost`, bare addresses) are named, not dropped silently.
 - **URLs page**: two lamps beside each nginx server name, in fixed positions so they read as two columns: **Uptime Kuma on the left, Grafana's blackbox probe on the right**. A lit lamp is that check's result; a dark lens means the check does not watch that name. Only exceptions get words, on the right of the row ("Kuma down", "Probe 502", "No answer", "Cert 12 d", "Cert expired"), so a healthy column stays quiet. A Coverage filter answers the questions directly: Failing a check, Watched by neither, Watched by Uptime Kuma, Probed by Grafana, Not in Uptime Kuma, Not probed by Grafana. Options exist only for checks that are connected. "Watched by neither" appears only when both are, because a disconnected check cannot vouch for a gap.
 
 The probes come from `lib/probes.ts`: `probe_success` and `probe_http_status_code` from the `blackbox_public_http` job, and certificate expiry from `blackbox_public_tls`, read through Grafana like every other metric. The 535 `blackbox_tcp_traccar` probes are left out because they test localhost ports, not names. A name with several probes (http:// and https://) takes the worst result. Probes run from `probe-host`, inside the estate, which is why they sit beside Uptime Kuma rather than replacing it. Names are matched by hostname only, so a name declared on two hosts shows the same result on both, whichever host DNS actually reaches.
 
 **The Shelf Per Source Rule.** A cabinet that gathers several sources gives each one a shelf with its own count and its own unknown state. One source being unreadable must never make another look clean, and a missing source is never folded into a total as zero.
+
+**The Look First Rule.** MONTRA looks at an address before it adds a monitor for it, following redirects and judging the last answer as Uptime Kuma will. One that is failing is not added: a monitor on it would alert within minutes, and that must be someone's decision. It is listed first with the reason, and has its own "Add anyway"; there is no "add all anyway". An address that must never be checked (the machine itself, cloud metadata) is refused outright and has no such button. A name that only answers over http:// is added that way and the result says so, except when its certificate has expired: that is a fault to show, not to step around. What Uptime Kuma's own first check said is shown after adding, because MONTRA looked from a different server.
 
 **The Not Connected Is Not Up Rule.** Without an API key, Uptime Kuma is "not connected": hatched, with the steps to connect it, and no figure in the sidebar. It is never drawn as "all up". A dark lens ("this check does not watch the name") is drawn only while that check is connected; while it is not, its lamp column is left out entirely, so a missing source never reads as a gap.
 
@@ -454,10 +468,30 @@ Column heads are Label type in Silkscreen Faint, turning Silkscreen when sorted.
 An empty slot is a cabinet holding a Rail Black slot with the 8px hatched band across its top, then a title in Plate 600 at 17–18px and a body that always names the next step. A Notice adds an empty-ring LED before the title. Neither uses icons as decoration, except the Clusters placeholder's single faint 24px glyph.
 
 ### Blanking plate (loading)
-Slots that hold no host yet are filled with blanking plates: Graphite Face crossed by a centred 70%-wide band of vent slots. The header is already in place at its final height, so nothing jumps when the units arrive.
+Slots that hold nothing yet are filled with blanking plates: Graphite Face crossed by a centred 70%-wide band of vent slots. A line of text or a figure still to come is a plain bar at its size (`.ghost`). Everything already known is real while a page loads: its title, description, section menu, the names of its figures and filters. The header is in place at its final height, with a blinking locate lamp and the source being asked ("Reading Teleport and Grafana") where the read time will be, so nothing jumps when the answer arrives. Plates dim one after another from the top, 70 ms apart, so a page that is reading never looks like one that has stopped; with reduced motion they hold still. The parts are in `components/dashboard/skeleton.tsx`; each page states its own.
+
+The sidebar is never part of a loading state. `app/(app)/layout.tsx` draws it once around every signed-in page, and the lit section is read from the address, so it cannot blink, empty its counts or light the wrong section. A menu link that was pressed and has nothing to show yet blinks its locate lamp.
 
 ### Meter (segmented gauge)
 A percentage is shown as 20 LED segments, 7px tall with 2px gaps. Each segment takes its colour from its position on the scale: green to 75, amber to 90, red above. Lit segments bloom 3px, and unlit ones stay as dark lenses. The figure above uses Display type, coloured warn or alarm past its threshold. When the value is unmeasured, the whole bar and the figure slot are hatched. Gauges appear on the single-host bench only, as cells of one cabinet divided by 1px rail-black.
+
+### Instrument displays (host history)
+*The bench's history, drawn as instruments.* Below the meters on a host's page sits a History toolbar and a rack of displays, all showing one window of time. Each display is a cabinet holding a faceplate with a recessed window (`.scope`: Display black at night, a pale LCD grey by day, a 1px edge and an inset shadow). What is drawn inside is light. Everything comes from the metrics store through Grafana, at most 360 points a series, so 30 days arrive in about a second.
+
+- **Toolbar** (pinned under the page header): the title, latching switches for 1 h, 6 h, 24 h, 7 d and 30 d (24 h by default; the store keeps a little over a month), the window and its resolution in words ("5 min averages"), and a blinking locate lamp with "Reading" while a new window loads. The old drawing stays, dimmed, until the new one lands. Range and zoom live in the address bar (`?range=7d`, `?from=&to=`), so a pasted link opens on the same stretch.
+- **Displays**: CPU, memory, network, disk I/O, load, root disk, then two strip groups: Pressure (the kernel's stall figures for CPU, memory and I/O) and Activity (TCP connections, running processes). Each header carries the title, what the axis counts and its unit, the figure at the crosshair (or the latest), and a Table switch. Under each display, one line of what the stretch says in words: peak and when, average, time spent past the limit, totals moved, how fast the root disk is filling and when it would be full.
+- **Where it goes**: rings for CPU time over the window (user, kernel, waiting on disk, taken by the hypervisor, idle), memory now (programs, cache it can give back, free), and traffic per interface and I/O per disk when a host has two or more. Then disk space per filesystem as a meter list, and container usage as ranked bars (average CPU in cores and memory, each as a share of the host).
+- **Crosshair**: pointing at any display moves one locate-blue crosshair across all of them, and every header reads its value at that moment, so a spike is lined up across CPU, memory, network and disk without moving the pointer. The tooltip appears only on the display under the pointer: the time span the point stands for, the value first, then its breakdown. Arrow keys move the crosshair on a focused display (Shift for ten steps, Home and End), and a live region reads the values aloud.
+- **Zoom**: dragging across a display with a mouse zooms every display to that stretch at the finest resolution that keeps it under 360 points (down to single 1-minute readings). "Back to 24 h" returns to the preset. On touch, a horizontal drag scrubs the crosshair instead, and vertical scrolling is left alone.
+- **Rings** are the meter bent round: 60 LED segments in a round display window, each part lighting a run in proportion to its share, clockwise from twelve o'clock, the remainder unlit. Every part's figure and share is printed beside the ring, so nothing is read by angle alone, and that list is the ring's table. Pointing at a part, in the ring or the list, outlines its segments in locate blue and dims the rest.
+
+**The Scale Colour Rule.** A trace that has a limit (CPU, memory, disk full) takes the meter's segment colours by its position on the scale: green to the 75% line, amber to 90%, red above, with both lines drawn dashed and numbered. A chart and a meter can never disagree about what is wrong. Only the part past the amber line glows, and only at night.
+
+**The Phosphor Rule.** Every other trace is phosphor in one of four intensities (`--ink-1` to `--ink-4`), never a hue. Each is 15+ OKLab ΔE from the next and from an unlit segment, and the faintest is 3.4:1 on the display, in both lightings. In and out (network, disk) share one axis around a single baseline, in above and out below, so direction is told by position, not colour. Three quantities that would need three colours become small multiples in one cabinet.
+
+**The Peak Haze Rule.** Over long ranges a step averages many readings, which would hide a spike. CPU, memory and load also carry the highest reading in each step, drawn as a haze above the line, and the caption's peak comes from it.
+
+**The Gap Is Hatched Rule.** A step with no reading is hatched across the full height of the display, labelled "No data" where it is wide, and the line breaks. A host enrolled part-way through the window shows its missing start the same way. A display that could not be read says so, and never claims the host reports nothing.
 
 ### Labelled field
 Forms (sign-in, setup, Settings) use the recessed field with its label printed above it in Label type (Barlow 13px, Silkscreen Dim), 6px above the cut-out, and an optional hint below in 12.5px Faint. Labels are always visible: these forms are filled in rarely, often on a phone, and a placeholder that vanishes on typing is not a label. A secret that is already saved is never sent back to the browser; its field stays empty with the placeholder "Set. Leave blank to keep it."
@@ -472,7 +506,7 @@ After a form answers, one line under it: a live lamp and a sentence for done, an
 Settings is not one long page. It is a hub and a set of pages beneath it, in one order kept in `components/settings/sections.ts`, which the hub, the side menu and the breadcrumbs all read:
 
 - **Connections** (`/settings/connections`): Teleport, Grafana, Uptime Kuma, in the order the dashboard depends on them (which servers exist, what is wrong with them, whether they answer from outside).
-- **Access**: Accounts (admins only: a list split into Admins and Viewers, each by name; "Add an account" and one page per account, where removal lives) and Your account (password, sign out).
+- **Access**: Accounts (admins only: a list split into Admins, Operators and Viewers, each by name; "Add an account" and one page per account, where removal lives) and Your account (password, sign out).
 
 The hub draws each group as a cabinet with its stencil title and one line on what it holds, then one faceplate per setting: its name in Plate, a line of what it is, its state as tape, and a chevron. Below 640px the tape moves under the line. Each faceplate opens its page.
 
@@ -492,6 +526,21 @@ The terminal is a cabinet holding a faceplate strip and a display. The strip has
 ### Key cap
 A key cap is 20px minimum width with Powder Black ground, a 1px Cabinet Edge inner ring, a 1px dark bottom edge, a 2px radius and Key type in Faint. It is used for `/`, Ctrl K, Esc, ↑ ↓ and Enter.
 
+### Alerting pages
+Alerts has its own side menu, built like the settings menu: Overview, Rules and Silences; then Notifications (contact points, routing, mute timings, message templates); then Control (changes, alerting settings). Below 1024px it becomes a horizontal strip of switches under the breadcrumbs.
+
+- **Rule editor**: six numbered sections in the order a person thinks (what to watch, when it fires, how long, who hears, the message, where it lives), with "Preview against live data" at the foot. The preview says how many series would fire now, shows the first message rendered, and where each would be delivered. Values typed are never lost to a preview or a refusal.
+- **Typed confirmation** for anything hard to undo: the resource's exact name to delete it, ROUTES to replace the routing tree, the count to change rules in bulk, LOCK and ADOPT. A wrong entry is refused with what to type, and the field is cleared.
+- **Arm, then act** for small reversible acts in a list (Undo on a change): the switch turns into a seated "Undo this change" beside a plain "Keep".
+- **Diff**: a Rail Black slot in ui-monospace 12px, at most 420px tall and scrolling. Removed lines are prefixed with - on a faint alarm tint, added lines with + on a faint live tint, both in the normal text colour so they stay readable; unchanged lines are Faint, and long unchanged runs fold to an ellipsis.
+- **Bulk bar**: appears above a list when rows are ticked; "n selected", the change, its value, the count to type, and "Apply to n". Operators see only Pause and Resume. Its outcome stays on the list after the bar closes.
+- **Third parties** reuse the same parts: a list with a lamp per check (live, warn, alarm; unlit for not run
+  yet and paused), the reason in words, latency, last and next run; a check page with the last result, a
+  30-day strip of runs (one cell per run, coloured by result) and a latency line; the add page is the
+  catalog as faceplates per category, each with a tape for its cost tier (free, costs per run, sends or
+  writes), then the form. Secret fields are masked text fields, never password fields.
+- **What a role cannot do is said, not hidden silently**: a page an operator cannot change shows an empty slot naming who can ("Only an admin can edit rules").
+
 ## Do's and Don'ts
 
 ### Do:
@@ -506,6 +555,7 @@ A key cap is 20px minimum width with Powder Black ground, a 1px Cabinet Edge inn
 - **Do** make phone controls 40px tall and inputs 16px.
 - **Do** set anything printed on hardware in Barlow Condensed with tabular figures.
 - **Do** keep the 72px floor-tile seam grid on the page body as the floor itself.
+- **Do** draw a history trace that has a limit in the meter's colours by position, and every other trace in phosphor intensities; give every display a Table switch.
 
 ### Don't:
 - **Don't** show an unknown as a zero, a dark lamp or an empty display. Use the hatch, or the empty ring for an unresolved metrics lamp.
@@ -517,3 +567,5 @@ A key cap is 20px minimum width with Powder Black ground, a 1px Cabinet Edge inn
 - **Don't** put a stat-card row above the floor or above a list page's table. On the overview the legend line is the totals.
 - **Don't** add a filled primary button. Controls are latching switches.
 - **Don't** round hardware past 4px.
+- **Don't** draw a missing reading as zero, or join a line across a gap. Hatch it.
+- **Don't** give a chart series a hue of its own. Hue on this floor means state; identity is position, intensity or a strip of its own.

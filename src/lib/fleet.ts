@@ -1,4 +1,5 @@
 import 'server-only'
+import { cache } from 'react'
 import { io } from 'next/cache'
 import { getInventory, SourceError } from './teleport'
 import { getAlertRules, query } from './grafana'
@@ -10,7 +11,7 @@ import hostMap from '@/data/host-map.json'
 
 /**
  * Teleport node name -> OS hostname, which is what the metrics instance label
- * uses. 24 of 77 nodes differ. Regenerate with scripts-refresh-hostmap.sh after
+ * uses. The two often differ. Fill src/data/host-map.json, again after
  * adding or renaming servers.
  */
 const OS_NAME: Record<string, string> = hostMap.map
@@ -57,7 +58,10 @@ async function safe<T>(label: string, fn: () => Promise<T>, errors: string[]): P
   }
 }
 
-export async function getFleet(): Promise<FleetData> {
+/** One read per request, however many parts of the page ask for it. */
+export const getFleet = cache(readFleet)
+
+async function readFleet(): Promise<FleetData> {
   // A live read stamped with the time it happened: tell Next this is request-time
   // work, so it stops prerendering here instead of baking a timestamp into the page.
   await io()
@@ -83,7 +87,7 @@ export async function getFleet(): Promise<FleetData> {
     // node_uname_info is one series per real host (73 of them), unlike up==1 which
     // also carries blackbox probe targets whose 'instance' is a probed URL. Even
     // so, the instance label is the OS hostname, and Teleport's hostname differs
-    // on roughly 28 nodes - celery-1 reports as ip-10-0-1-23, vps-1 as
+    // on many nodes - celery-1 reports as ip-10-0-1-23, vps-1 as
     // tracking. A failed match therefore means 'cannot tell', NOT 'silent'.
     const uname = await safe('metrics', () => query('node_uname_info'), errors)
     if (uname) {
@@ -160,7 +164,24 @@ export async function getFleet(): Promise<FleetData> {
     sourceErrors: errors,
   }
 
-  return { hosts, alerts, urls, containers, uptime, summary, errors, sources }
+  const data = { hosts, alerts, urls, containers, uptime, summary, errors, sources }
+  last = { figures: navCounts(data), at: Date.now() }
+  return data
+}
+
+/** The newest figures any request read. Counts only, the same for everyone who can sign in. */
+let last: { figures: Record<string, number | null>; at: number } | null = null
+const FIGURES_FOR = 30 * 60_000
+
+/**
+ * The sidebar's figures for a page that does not read the fleet itself. The last
+ * ones are good enough for a count and cost nothing, so saving a setting never
+ * waits for Teleport; after half an hour they are read again.
+ */
+export async function sidebarFigures() {
+  await io()
+  if (!last || Date.now() - last.at > FIGURES_FOR) await getFleet()
+  return last
 }
 
 /** The sidebar's figures. A section whose source is not connected gets null,
@@ -168,7 +189,7 @@ export async function getFleet(): Promise<FleetData> {
 export function navCounts(d: FleetData): Record<string, number | null> {
   const s = d.sources
   return {
-    '/hosts': d.summary.hostsEnrolled,
+    '/hosts': d.summary.hostsEnrolled || null, // none at all means Teleport did not answer
     '/alerts': s.grafana ? d.alerts.length : null,
     '/uptime': d.uptime.state === 'ok' ? d.uptime.monitors.length : null,
     '/urls': s.metrics ? d.summary.vhostCount : null,

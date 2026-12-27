@@ -1,7 +1,8 @@
-import { getFleet, navCounts } from '@/lib/fleet'
+import { getFleet } from '@/lib/fleet'
 import { SourceBanner } from './source-banner'
 import { Empty } from './empty'
-import { PageFrame, Shell, SourceStatus } from './shell'
+import { PageFrame } from './frame'
+import { FleetFigures } from './fleet-figures'
 import { Floor } from './floor'
 import { Refresh } from './refresh'
 import { failedOf } from '@/lib/host-state'
@@ -22,11 +23,8 @@ export async function FleetContent() {
   const withFailures = measured ? hosts.filter((h) => (failedOf(h) ?? 0) > 0).length : null
 
   return (
-    <Shell
-      current="/"
-      counts={navCounts(fleet)}
-      status={<SourceStatus metrics={sources.metrics} kuma={sources.uptimeKuma} />}
-    >
+    <>
+      <FleetFigures fleet={fleet} />
       {hosts.length === 0 ? (
         <PageFrame title="No inventory" right={<Refresh at={summary.generatedAt} />}>
           <SourceBanner errors={errors} />
@@ -75,7 +73,7 @@ export async function FleetContent() {
           )}
         </Floor>
       )}
-    </Shell>
+    </>
   )
 }
 

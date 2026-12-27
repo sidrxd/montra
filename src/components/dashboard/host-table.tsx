@@ -128,7 +128,7 @@ export function HostTable({
       {rows.length === 0 ? (
         <Empty
           title="No host matches"
-          body="This estate spans eight clouds and five environments, so a narrow combination can legitimately be empty. Clear the filters to see every host."
+          body="A narrow combination can legitimately be empty. Clear the filters to see every host."
           action={<button type="button" onClick={clear} className="switch mt-2 border-cabinet-edge bg-cabinet">Clear filters</button>}
         />
       ) : (

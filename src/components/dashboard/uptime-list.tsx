@@ -41,13 +41,14 @@ const SORTS: Record<string, (a: UptimeMonitor, b: UptimeMonitor, sign: number) =
  * everything up.
  */
 export function UptimeList({
-  monitors, title, sub, right, banner,
+  monitors, title, sub, right, banner, nav,
 }: {
   monitors: UptimeMonitor[]
   title: string
   sub?: ReactNode
   right?: ReactNode
   banner?: ReactNode
+  nav?: ReactNode
 }) {
   const [s, set] = useUrlState(DEFAULTS)
   const listRef = useRef<HTMLElement>(null)
@@ -112,6 +113,7 @@ export function UptimeList({
 
   return (
     <PageFrame title={title} sub={sub} right={right} toolbar={toolbar}>
+      {nav}
       {banner}
       {rows.length === 0 ? (
         <Empty

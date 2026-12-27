@@ -54,11 +54,11 @@ export function Stat({
 }
 
 /** A row of readouts in one cabinet, divided by its own frame. */
-export function StatRow({ children }: { children: React.ReactNode }) {
+export function StatRow({ children, cols = 6 }: { children: React.ReactNode; cols?: 4 | 6 }) {
   return (
     <section
       aria-label="Readings"
-      className="cabinet grid grid-cols-2 gap-px overflow-hidden rounded-[4px] bg-rail sm:grid-cols-3 lg:grid-cols-6 [&>*]:bg-cabinet"
+      className={cn('cabinet grid grid-cols-2 gap-px overflow-hidden rounded-[4px] bg-rail [&>*]:bg-cabinet', cols === 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-3 lg:grid-cols-6')}
     >
       {children}
     </section>

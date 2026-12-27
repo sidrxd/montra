@@ -8,7 +8,7 @@
  * after, because nobody else can be added until something is worth showing.
  */
 
-export type SettingsKey = 'teleport' | 'grafana' | 'uptime-kuma' | 'accounts' | 'profile'
+export type SettingsKey = 'teleport' | 'grafana' | 'uptime-kuma' | 'digitalocean' | 'accounts' | 'profile'
 
 export interface SettingsItem {
   key: SettingsKey
@@ -39,6 +39,7 @@ export const SETTINGS_GROUPS: SettingsGroup[] = [
       { key: 'teleport', title: 'Teleport', href: '/settings/connections/teleport', blurb: 'The inventory: every server enrolled in Teleport.' },
       { key: 'grafana', title: 'Grafana', href: '/settings/connections/grafana', blurb: 'Alert rules, and every metric through its datasource proxy.' },
       { key: 'uptime-kuma', title: 'Uptime Kuma', href: '/settings/connections/uptime-kuma', blurb: 'The outside watcher, read directly so it survives a pipeline outage.' },
+      { key: 'digitalocean', title: 'DigitalOcean', href: '/settings/connections/digitalocean', blurb: 'Droplets and their firewalls, read only, for the Security pages.' },
     ],
   },
   {
